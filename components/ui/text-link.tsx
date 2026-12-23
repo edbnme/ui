@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 // as a link (Undo, Retry, Resend) with `render={<button />}`. A link that
 // looks like a button is `buttonVariants()` on an `<a>` instead.
 const textLinkVariants = cva(
-  "rounded-[2px] underline-offset-[3px] outline-none transition-[color,text-decoration-color] duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-muted-foreground disabled:no-underline aria-disabled:pointer-events-none aria-disabled:text-muted-foreground aria-disabled:no-underline data-disabled:pointer-events-none data-disabled:text-muted-foreground data-disabled:no-underline",
+  "rounded-[2px] underline-offset-[3px] outline-none transition-[color,text-decoration-color] duration-(--motion-duration-disclosure) focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-muted-foreground disabled:no-underline aria-disabled:pointer-events-none aria-disabled:text-muted-foreground aria-disabled:no-underline data-disabled:pointer-events-none data-disabled:text-muted-foreground data-disabled:no-underline",
   {
     variants: {
       variant: {

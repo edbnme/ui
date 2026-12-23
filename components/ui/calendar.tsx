@@ -79,11 +79,11 @@ function Calendar({
         // The month and year dropdowns are native selects laid over their
         // label, so the label is the 32px target and carries the states.
         dropdown_root: cn(
-          "relative rounded-(--cell-radius) transition-[background-color] duration-100 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:has-[select:hover]:bg-foreground/[.04] has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-solid has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-ring",
+          "relative rounded-(--cell-radius) transition-[background-color] duration-(--motion-duration-hover) ease-(--motion-ease-out) [@media(hover:hover)_and_(pointer:fine)]:has-[select:hover]:bg-foreground/[.04] has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-solid has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-ring",
           defaultClassNames.dropdown_root
         ),
         dropdown: cn(
-          "absolute inset-0 cursor-pointer bg-popover opacity-0",
+          "absolute inset-0 cursor-pointer bg-popover opacity-0 pointer-coarse:text-base",
           defaultClassNames.dropdown
         ),
         caption_label: cn(
@@ -125,17 +125,15 @@ function Calendar({
           defaultClassNames.range_end
         ),
         today: cn(
-          "rounded-(--cell-radius) bg-foreground/[.04] text-foreground data-[selected=true]:bg-transparent",
+          "rounded-(--cell-radius) bg-foreground/[.04] text-foreground data-[selected=true]:bg-transparent forced-colors:outline forced-colors:-outline-offset-1 forced-colors:outline-[CanvasText]",
           defaultClassNames.today
         ),
         outside: cn(
           "text-muted-foreground aria-selected:text-muted-foreground",
           defaultClassNames.outside
         ),
-        disabled: cn(
-          "text-muted-foreground opacity-50",
-          defaultClassNames.disabled
-        ),
+        // The day's button dims itself, so the cell only takes the quiet ink.
+        disabled: cn("text-muted-foreground", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
@@ -232,6 +230,9 @@ function CalendarDayButton({
       data-range-middle={modifiers.range_middle}
       className={cn(
         "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none focus-visible:-outline-offset-2 data-[selected-single=true]:focus-visible:-outline-offset-4 data-[selected-single=true]:focus-visible:outline-primary-foreground data-[range-start=true]:focus-visible:-outline-offset-4 data-[range-start=true]:focus-visible:outline-primary-foreground data-[range-end=true]:focus-visible:-outline-offset-4 data-[range-end=true]:focus-visible:outline-primary-foreground data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-foreground/[.04] data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:data-[selected-single=true]:bg-primary [@media(hover:hover)_and_(pointer:fine)]:hover:data-[selected-single=true]:text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:data-[range-start=true]:bg-primary [@media(hover:hover)_and_(pointer:fine)]:hover:data-[range-start=true]:text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:data-[range-end=true]:bg-primary [@media(hover:hover)_and_(pointer:fine)]:hover:data-[range-end=true]:text-primary-foreground [&>span]:text-small [&>span]:opacity-70",
+        // Forced colors drops the fills: the chosen days take the system's
+        // highlight, and the days between them a rule above and below.
+        "forced-colors:not-data-[range-middle=true]:group-data-[selected=true]/day:forced-color-adjust-none forced-colors:[--primary:Highlight] forced-colors:[--primary-foreground:HighlightText] forced-colors:data-[range-middle=true]:border-y-2 forced-colors:data-[range-middle=true]:border-[Highlight]",
         defaultClassNames.day,
         className
       )}

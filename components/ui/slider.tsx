@@ -34,11 +34,11 @@ function Slider({
       <SliderPrimitive.Control className="relative flex min-h-6 w-full touch-none items-center select-none pointer-coarse:min-h-control-touch data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:min-w-6 data-vertical:w-auto data-vertical:flex-col pointer-coarse:data-vertical:min-w-10">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-full bg-foreground/10 select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+          className="relative grow overflow-hidden rounded-full bg-foreground/10 select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1 forced-colors:outline forced-colors:outline-[CanvasText]"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
-            className="bg-primary select-none data-horizontal:h-full data-vertical:w-full"
+            className="bg-primary select-none forced-colors:bg-[Highlight] data-horizontal:h-full data-vertical:w-full"
           />
         </SliderPrimitive.Track>
         {Array.from({ length: _values.length }, (_, index) => (
@@ -50,7 +50,16 @@ function Slider({
             aria-labelledby={props["aria-labelledby"]}
             aria-describedby={props["aria-describedby"]}
             aria-valuetext={props["aria-valuetext"]}
-            className="relative block size-4 shrink-0 rounded-full border border-primary bg-primary transition-none select-none after:absolute after:-inset-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring disabled:pointer-events-none disabled:opacity-50"
+            // Between two thumbs the hit area stops at each circle, or one
+            // would cover the other when they sit close. The control takes a
+            // press in the gap and gives it to the nearer thumb.
+            className={cn(
+              "relative block size-4 shrink-0 rounded-full border border-primary bg-primary transition-none select-none forced-colors:bg-[CanvasText] after:absolute after:-inset-1.25 pointer-coarse:after:-inset-3.25 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+              index > 0 &&
+                "data-horizontal:after:-start-px data-vertical:after:-bottom-px",
+              index < _values.length - 1 &&
+                "data-horizontal:after:-end-px data-vertical:after:-top-px"
+            )}
           />
         ))}
       </SliderPrimitive.Control>
