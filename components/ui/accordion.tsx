@@ -63,7 +63,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) flow-root overflow-clip [overflow-clip-margin:4px] transition-[height,opacity] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-opacity data-starting-style:h-0 data-starting-style:overflow-hidden data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:overflow-hidden data-ending-style:opacity-0 text-body"
+      className="h-(--accordion-panel-height) not-[[hidden]]:flow-root overflow-clip [overflow-clip-margin:4px] transition-[height,opacity] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-opacity data-starting-style:h-0 data-starting-style:overflow-hidden data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:overflow-hidden data-ending-style:opacity-0 text-body"
       {...props}
     >
       <div

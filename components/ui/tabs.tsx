@@ -82,7 +82,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         "data-active:text-foreground",
         // Forced colors drop the pill's fill, so there the tab itself carries
         // the highlight, with its label's colour, and the two can't part.
-        "forced-colors:group-data-[variant=default]/tabs-list:data-active:forced-color-adjust-none forced-colors:group-data-[variant=default]/tabs-list:data-active:bg-[Highlight]! forced-colors:group-data-[variant=default]/tabs-list:data-active:text-[HighlightText]! forced-colors:group-data-[variant=default]/tabs-list:data-active:outline-[CanvasText]!",
+        "forced-colors:group-data-[variant=default]/tabs-list:data-active:forced-color-adjust-none forced-colors:group-data-[variant=default]/tabs-list:data-active:bg-[Highlight]! forced-colors:group-data-[variant=default]/tabs-list:data-active:text-[HighlightText]! forced-colors:group-data-[variant=default]/tabs-list:data-active:**:text-[HighlightText]! forced-colors:group-data-[variant=default]/tabs-list:data-active:outline-[CanvasText]!",
         className
       )}
       {...props}

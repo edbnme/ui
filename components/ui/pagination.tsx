@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { type VariantProps } from "class-variance-authority"
 
@@ -41,7 +43,8 @@ type PaginationLinkProps = {
 
 // A plain link that looks like a button: `<Button>` would announce it as one.
 // With aria-disabled, as on the first page's Previous, it keeps its look but
-// has nowhere to go, so it can't be focused or followed.
+// has nowhere to go. It stays focusable, or reaching the last page from the
+// keyboard would drop the focus.
 function PaginationLink({
   className,
   isActive,
@@ -63,6 +66,7 @@ function PaginationLink({
           "bg-foreground/[.07] text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.07] forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]! forced-colors:outline-[CanvasText]!",
         className
       )}
+      tabIndex={disabled ? 0 : undefined}
       {...props}
       {...(disabled && { role: "link", href: undefined, onClick: undefined })}
     />

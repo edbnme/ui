@@ -29,10 +29,19 @@ function ToastPortal({ container, ...props }: ToastPrimitive.Portal.Props) {
 
 // Above every overlay (they're z-50), so a toast raised from a dialog can be
 // read, and pressing it doesn't land on the backdrop and close the dialog.
-function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
+function ToastViewport({
+  className,
+  onKeyDown,
+  ...props
+}: ToastPrimitive.Viewport.Props) {
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        // Escape is for the toasts: a dialog under them listens on the document.
+        if (event.key === "Escape") event.stopPropagation()
+      }}
       className={cn(
         "pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-100 mx-auto w-auto max-w-dialog outline-none sm:end-4 sm:start-auto sm:mx-0 sm:w-full",
         className
@@ -42,16 +51,10 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   )
 }
 
-function Toast({ className, onKeyDown, ...props }: ToastPrimitive.Root.Props) {
+function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
   return (
     <ToastPrimitive.Root
       data-slot="toast"
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        // Escape closes the focused toast, and only that: a dialog under it
-        // listens on the document.
-        if (event.key === "Escape") event.stopPropagation()
-      }}
       className={cn(
         "group/toast pointer-events-auto absolute end-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-panel bg-popover text-popover-foreground shadow-popup outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring contrast-more:shadow-none contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground contrast-more:focus-visible:outline-2 forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText] forced-colors:focus-visible:outline-2",
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] [--toast-rest-transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height,0px))))_scale(var(--scale))] motion-reduce:[--toast-enter-transform:var(--toast-rest-transform)] motion-reduce:[--toast-exit-transform:var(--toast-rest-transform)]",

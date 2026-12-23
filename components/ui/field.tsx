@@ -112,8 +112,9 @@ function FieldLabel({
         // The card draws the focus ring for the control inside it.
         "has-[>[data-slot=field]]:[&_:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:outline-none",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
-        // Wrapped lines sit 20px apart; the margins keep one line at 15px.
-        "leading-5 not-has-[>[data-slot=field]]:-mt-0.5 not-has-[>[data-slot=field]]:-mb-0.75",
+        // Wrapped lines sit 20px apart; the margins keep one line at 15px. A card
+        // needs none.
+        "-mt-0.5 -mb-0.75 leading-5 has-[>[data-slot=field]]:my-0",
         className
       )}
       {...props}

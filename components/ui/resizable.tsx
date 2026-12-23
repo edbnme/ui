@@ -4,18 +4,13 @@ import * as ResizablePrimitive from "react-resizable-panels"
 
 import { cn } from "@/lib/utils"
 
-// 40px around the divider for a finger, the library's own 10px for a mouse.
-const HIT_AREA = { coarse: 40, fine: 10 }
-
 function ResizablePanelGroup({
   className,
-  resizeTargetMinimumSize = HIT_AREA,
   ...props
 }: ResizablePrimitive.GroupProps) {
   return (
     <ResizablePrimitive.Group
       data-slot="resizable-panel-group"
-      resizeTargetMinimumSize={resizeTargetMinimumSize}
       className={cn("flex h-full w-full", className)}
       {...props}
     />
