@@ -17,7 +17,7 @@ function InputOTP({
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
-        "cn-input-otp flex items-center has-disabled:opacity-50",
+        "cn-input-otp group/input-otp flex items-center has-disabled:opacity-50",
         containerClassName
       )}
       spellCheck={false}
@@ -32,7 +32,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="input-otp-group"
       className={cn(
-        "flex items-center rounded-control has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "flex items-center rounded-control has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 group-has-[[data-slot=input-otp][aria-invalid=true]]/input-otp:ring-3 group-has-[[data-slot=input-otp][aria-invalid=true]]/input-otp:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 dark:group-has-[[data-slot=input-otp][aria-invalid=true]]/input-otp:ring-destructive/40",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex size-control-touch items-center justify-center border-y border-e border-input bg-transparent text-body pointer-coarse:text-base transition-none outline-none first:rounded-s-control first:border-s last:rounded-e-control aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:outline-1 data-[active=true]:outline-solid data-[active=true]:-outline-offset-1 data-[active=true]:outline-ring data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "relative flex size-control-touch items-center justify-center border-y border-e border-input bg-transparent text-body pointer-coarse:text-base transition-none outline-none first:rounded-s-control first:border-s last:rounded-e-control group-has-[[data-slot=input-otp][aria-invalid=true]]/input-otp:border-destructive aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:outline-1 data-[active=true]:outline-solid data-[active=true]:-outline-offset-1 data-[active=true]:outline-ring data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
