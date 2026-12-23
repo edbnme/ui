@@ -68,8 +68,10 @@ const defaultItemToString = (item: unknown) =>
 
 // ---- Caret position ---------------------------------------------------------
 
-// The text metrics a copy of the textarea needs to lay out its text the same.
+// The styles a copy of the textarea needs to lay out its text the same.
 const MIRRORED_STYLES = [
+  "direction",
+  "textAlign",
   "boxSizing",
   "width",
   "paddingTop",
@@ -101,8 +103,8 @@ function copyTextStyles(from: HTMLElement, to: HTMLElement) {
   to.style.borderColor = "transparent"
 }
 
-// Where `index` sits in the textarea, as a rectangle on the page, measured
-// with an invisible copy of the text up to it.
+// Where the character at `index` starts in the textarea, as a rectangle on the
+// page, measured in an invisible copy of the text.
 function caretRect(textarea: HTMLTextAreaElement, index: number): DOMRect {
   const doc = textarea.ownerDocument
   const mirror = doc.createElement("div")
@@ -116,19 +118,23 @@ function caretRect(textarea: HTMLTextAreaElement, index: number): DOMRect {
     overflowWrap: "break-word",
     overflow: "hidden",
   })
-  mirror.textContent = textarea.value.slice(0, index)
-  const marker = doc.createElement("span")
-  marker.textContent = textarea.value.slice(index) || "."
-  mirror.appendChild(marker)
+  const copy = doc.createTextNode(textarea.value || ".")
+  mirror.appendChild(copy)
   doc.body.appendChild(mirror)
+  const range = doc.createRange()
+  const at = Math.min(index, copy.length - 1)
+  range.setStart(copy, at)
+  range.setEnd(copy, at + 1)
+  const char = range.getBoundingClientRect()
+  const origin = mirror.getBoundingClientRect()
   const box = textarea.getBoundingClientRect()
-  const lineHeight =
-    parseFloat(getComputedStyle(textarea).lineHeight) || marker.offsetHeight
+  const { direction, lineHeight } = getComputedStyle(textarea)
+  const start = direction === "rtl" ? char.right : char.left
   const rect = new DOMRect(
-    box.left + marker.offsetLeft - textarea.scrollLeft,
-    box.top + marker.offsetTop - textarea.scrollTop,
+    box.left + start - origin.left - textarea.scrollLeft,
+    box.top + char.top - origin.top - textarea.scrollTop,
     0,
-    lineHeight
+    parseFloat(lineHeight) || char.height
   )
   mirror.remove()
   return rect
@@ -141,11 +147,12 @@ type MentionContextValue = {
   open: boolean
   count: number
   match: MentionMatch | null
-  anchor: { getBoundingClientRect: () => DOMRect }
+  anchor: { contextElement?: Element; getBoundingClientRect: () => DOMRect }
   setTextarea: (element: HTMLTextAreaElement | null) => void
   onTextChange: (value: string, caret: number) => void
   onCaretChange: (caret: number) => void
   setFocused: (focused: boolean) => void
+  setScrollTop: (scrollTop: number) => void
   dismiss: () => void
   insertHighlighted: () => boolean
 }
@@ -273,16 +280,25 @@ function Mention<Item>({
     onItemInsert?.(item, match)
   }
 
-  const matchStart = match?.start
+  // The list fades out where it was, so the anchor outlives the match.
+  const [anchorAt, setAnchorAt] = React.useState(0)
+  if (match && match.start !== anchorAt) setAnchorAt(match.start)
+  // Scrolling the field's own text moves the trigger too.
+  const [scrollTop, setScrollTop] = React.useState(0)
   const anchor = React.useMemo(
     () => ({
+      // Tells the popup what to watch, so it follows when a pane around the
+      // field scrolls or the field grows a line.
+      get contextElement() {
+        return textareaRef.current ?? undefined
+      },
       getBoundingClientRect: () => {
         const element = textareaRef.current
-        if (!element || matchStart === undefined) return new DOMRect()
-        return caretRect(element, matchStart)
+        return element ? caretRect(element, anchorAt) : new DOMRect()
       },
     }),
-    [matchStart]
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new anchor makes the popup measure again
+    [anchorAt, scrollTop]
   )
 
   const context: MentionContextValue = {
@@ -302,6 +318,7 @@ function Mention<Item>({
     },
     onCaretChange: setCaret,
     setFocused,
+    setScrollTop,
     dismiss: () => setDismissedAt(match?.start ?? null),
     insertHighlighted: () => {
       if (highlighted.current === undefined) return false
@@ -406,6 +423,7 @@ function MentionTextarea({
           onScroll?.(event as unknown as React.UIEvent<HTMLTextAreaElement>)
           if (mirror.current)
             mirror.current.scrollTop = event.currentTarget.scrollTop
+          mention.setScrollTop(event.currentTarget.scrollTop)
         }}
         onKeyDown={(event) => {
           const forward = () =>
@@ -484,7 +502,7 @@ function MentionPopup({
         <ComboboxPrimitive.Popup
           data-slot="mention-popup"
           className={cn(
-            "group/mention-popup relative w-popover max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) data-starting-style:scale-[.98] data-starting-style:opacity-0 data-ending-style:scale-[.98] data-ending-style:opacity-0 data-ending-style:duration-(--motion-duration-surface-out) motion-reduce:transition-opacity motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 contrast-more:shadow-none contrast-more:outline contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-[CanvasText]",
+            "group/mention-popup relative w-popover max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) data-starting-style:scale-[.98] data-starting-style:opacity-0 data-ending-style:scale-[.98] data-ending-style:opacity-0 data-ending-style:duration-(--motion-duration-surface-out) motion-reduce:transition-opacity motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 contrast-more:shadow-none contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]",
             className
           )}
           {...props}
@@ -548,7 +566,7 @@ function MentionItem({ className, ...props }: ComboboxPrimitive.Item.Props) {
     <ComboboxPrimitive.Item
       data-slot="mention-item"
       className={cn(
-        "group/mention-item relative flex min-h-control w-full cursor-default items-center gap-3 rounded-control px-3 py-2 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-highlighted:bg-primary data-highlighted:text-primary-foreground data-highlighted:**:text-current data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/mention-item relative flex min-h-control w-full cursor-default items-center gap-3 rounded-control px-3 py-2 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-highlighted:bg-primary data-highlighted:text-primary-foreground data-highlighted:**:text-current data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -565,7 +583,7 @@ function MentionItemDescription({
     <span
       data-slot="mention-item-description"
       className={cn(
-        "ms-auto truncate text-muted-foreground group-data-highlighted/mention-item:opacity-70",
+        "ms-auto truncate text-muted-foreground group-data-highlighted/mention-item:opacity-70 forced-colors:group-data-highlighted/mention-item:opacity-100",
         className
       )}
       {...props}
@@ -573,12 +591,14 @@ function MentionItemDescription({
   )
 }
 
+// Has no children, so no height, while there are suggestions. It's never
+// hidden: screen readers can miss a message in a live region that was.
 function MentionEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="mention-empty"
       className={cn(
-        "hidden w-full px-3 py-2 text-body text-muted-foreground group-data-empty/mention-popup:block",
+        "w-full px-3 py-2 text-body text-muted-foreground empty:p-0",
         className
       )}
       {...props}
