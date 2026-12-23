@@ -548,7 +548,9 @@ function SidebarMenuButton({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
-        "aria-current": isActive ? "page" : undefined,
+        // Links come in through `render`. Without one this is a button, such as
+        // a parent whose rows are folded away, and that isn't the page itself.
+        "aria-current": isActive ? (render ? "page" : "true") : undefined,
         className: cn(sidebarMenuButtonVariants({ variant, size }), className),
       },
       props
