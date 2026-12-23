@@ -4,7 +4,7 @@
   "title": "Tooltip",
   "description": "The edbn Tooltip component with the shared Instrument Sans and paper surface foundation.",
   "dependencies": [
-    "@base-ui/react@^1.8.0"
+    "@base-ui/react@^1.10.0"
   ],
   "registryDependencies": [
     "https://ui.edbn.me/r/edbn-base.json"

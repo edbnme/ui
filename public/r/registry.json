@@ -38,7 +38,13 @@
           "motion-duration-press": "140ms",
           "motion-duration-surface-in": "100ms",
           "motion-duration-surface-out": "100ms",
+          "motion-duration-hover": "100ms",
+          "motion-duration-disclosure": "150ms",
+          "motion-duration-move": "200ms",
+          "motion-duration-morph": "350ms",
+          "motion-duration-sheet": "450ms",
           "motion-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "motion-ease-morph": "cubic-bezier(0.22, 1, 0.36, 1)",
           "font-sans": "var(--font-sans)",
           "radius-sm": "calc(var(--radius) * 0.6)",
           "radius-md": "calc(var(--radius) * 0.8)",
@@ -87,7 +93,9 @@
           "container-compact": "20rem",
           "container-dialog": "24rem",
           "container-wide": "32rem",
-          "container-page": "72rem"
+          "container-page": "72rem",
+          "color-destructive-ink": "var(--destructive-ink)",
+          "animate-progress-indeterminate": "progress-indeterminate 1.4s cubic-bezier(0.4, 0.2, 0.6, 0.8) infinite"
         },
         "light": {
           "background": "#fafaf9",
@@ -105,6 +113,7 @@
           "accent": "#f1f1ef",
           "accent-foreground": "#121214",
           "destructive": "oklch(0.577 0.245 27.325)",
+          "destructive-ink": "color-mix(in oklch, var(--destructive), black 15%)",
           "border": "#dfded9",
           "input": "#d9d8d4",
           "control-edge": "#8b8a91",
@@ -143,6 +152,7 @@
           "accent": "#262624",
           "accent-foreground": "#f1f1ef",
           "destructive": "oklch(0.704 0.191 22.216)",
+          "destructive-ink": "color-mix(in oklch, var(--destructive), white 25%)",
           "border": "#32312d",
           "input": "#3b3a36",
           "control-edge": "#6f6d67",
@@ -185,7 +195,16 @@
             "stroke-width": "1.5"
           },
           ":where(button, select, [role=\"button\"], [role=\"checkbox\"], [role=\"radio\"], [role=\"switch\"], [role=\"tab\"]):not(:disabled, [data-disabled], [aria-disabled=\"true\"])": {
-            "cursor": "pointer"
+            "cursor": "pointer",
+            "touch-action": "manipulation"
+          }
+        },
+        "@keyframes progress-indeterminate": {
+          "from": {
+            "translate": "-100%"
+          },
+          "to": {
+            "translate": "250%"
           }
         },
         "@media (prefers-contrast: more)": {
@@ -223,7 +242,7 @@
       "title": "Accordion",
       "description": "The edbn Accordion component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -252,7 +271,7 @@
       "title": "Alert Dialog",
       "description": "The edbn Alert Dialog component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json",
@@ -334,7 +353,7 @@
       "title": "Attachment",
       "description": "The edbn Attachment component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -365,7 +384,7 @@
       "title": "Avatar",
       "description": "The edbn Avatar component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -393,7 +412,7 @@
       "title": "Badge",
       "description": "The edbn Badge component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -422,7 +441,7 @@
       "title": "Breadcrumb",
       "description": "The edbn Breadcrumb component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -451,7 +470,7 @@
       "title": "Bubble",
       "description": "The edbn Bubble component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -480,7 +499,7 @@
       "title": "Button Group",
       "description": "The edbn Button Group component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -510,7 +529,7 @@
       "title": "Button",
       "description": "The edbn Button component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -540,7 +559,7 @@
       "description": "The edbn Calendar component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
         "lucide-react@^1.33.0",
-        "react-day-picker@^10.0.1"
+        "react-day-picker@^10.0.3"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json",
@@ -594,6 +613,7 @@
       "title": "Carousel",
       "description": "The edbn Carousel component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
+        "@base-ui/react@^1.10.0",
         "embla-carousel-react@^8.6.0",
         "lucide-react@^1.33.0"
       ],
@@ -652,7 +672,7 @@
       "title": "Checkbox",
       "description": "The edbn Checkbox component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -681,7 +701,7 @@
       "title": "Collapsible",
       "description": "The edbn Collapsible component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.33.0"
       ],
@@ -711,7 +731,7 @@
       "title": "Combobox",
       "description": "The edbn Combobox component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -773,7 +793,7 @@
       "title": "Context Menu",
       "description": "The edbn Context Menu component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -802,7 +822,7 @@
       "title": "Dialog",
       "description": "The edbn Dialog component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -832,7 +852,7 @@
       "title": "Direction",
       "description": "The edbn Direction component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -860,7 +880,7 @@
       "title": "Drawer",
       "description": "The edbn Drawer component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -888,7 +908,7 @@
       "title": "Dropdown Menu",
       "description": "The edbn Dropdown Menu component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -917,7 +937,7 @@
       "title": "Dropzone",
       "description": "The edbn Dropzone component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1000,7 +1020,7 @@
       "title": "Hover Card",
       "description": "The edbn Hover Card component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1088,7 +1108,7 @@
       "title": "Input",
       "description": "The edbn Input component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1116,7 +1136,7 @@
       "title": "Item",
       "description": "The edbn Item component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -1196,7 +1216,7 @@
       "title": "Marker",
       "description": "The edbn Marker component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -1225,7 +1245,7 @@
       "title": "Mention",
       "description": "The edbn Mention component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json",
@@ -1251,7 +1271,7 @@
       "title": "Menubar",
       "description": "The edbn Menubar component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1281,8 +1301,8 @@
       "title": "Message Scroller",
       "description": "The edbn Message Scroller component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
-        "@shadcn/react@^0.3.0",
+        "@base-ui/react@^1.10.0",
+        "@shadcn/react@^0.3.1",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1337,7 +1357,7 @@
       "title": "Meter",
       "description": "The edbn Meter component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1390,7 +1410,7 @@
       "title": "Navigation Menu",
       "description": "The edbn Navigation Menu component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.33.0"
       ],
@@ -1420,7 +1440,7 @@
       "title": "Number Field",
       "description": "The edbn Number Field component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1475,7 +1495,7 @@
       "title": "Popover",
       "description": "The edbn Popover component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1503,7 +1523,7 @@
       "title": "Progress",
       "description": "The edbn Progress component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1531,7 +1551,7 @@
       "title": "Questionnaire",
       "description": "The edbn Questionnaire component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@shadcn/react@^0.3.0",
+        "@shadcn/react@^0.3.1",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1561,7 +1581,7 @@
       "title": "Radio Group",
       "description": "The edbn Radio Group component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1589,7 +1609,7 @@
       "title": "Resizable",
       "description": "The edbn Resizable component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "react-resizable-panels@^4.12.3"
+        "react-resizable-panels@^4.28.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1617,7 +1637,7 @@
       "title": "Scroll Area",
       "description": "The edbn Scroll Area component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1645,7 +1665,7 @@
       "title": "Select",
       "description": "The edbn Select component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1674,7 +1694,7 @@
       "title": "Separator",
       "description": "The edbn Separator component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1702,7 +1722,7 @@
       "title": "Sheet",
       "description": "The edbn Sheet component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -1732,7 +1752,7 @@
       "title": "Sidebar",
       "description": "The edbn Sidebar component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.33.0"
       ],
@@ -1793,7 +1813,7 @@
       "title": "Slider",
       "description": "The edbn Slider component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1823,7 +1843,7 @@
       "dependencies": [
         "lucide-react@^1.33.0",
         "next-themes@^0.4.6",
-        "sonner@^2.0.7"
+        "sonner@^2.0.8"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1879,7 +1899,7 @@
       "title": "Switch",
       "description": "The edbn Switch component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"
@@ -1932,7 +1952,7 @@
       "title": "Tabs",
       "description": "The edbn Tabs component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -1961,7 +1981,7 @@
       "title": "Text Link",
       "description": "The edbn Text Link component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -2038,7 +2058,7 @@
       "title": "Toast",
       "description": "The edbn Toast component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "lucide-react@^1.33.0"
       ],
       "registryDependencies": [
@@ -2068,7 +2088,7 @@
       "title": "Toggle Group",
       "description": "The edbn Toggle Group component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -2098,7 +2118,7 @@
       "title": "Toggle",
       "description": "The edbn Toggle component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -2127,7 +2147,7 @@
       "title": "Toolbar",
       "description": "The edbn Toolbar component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -2156,7 +2176,7 @@
       "title": "Tooltip",
       "description": "The edbn Tooltip component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
-        "@base-ui/react@^1.8.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "https://ui.edbn.me/r/edbn-base.json"

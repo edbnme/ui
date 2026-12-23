@@ -13,10 +13,10 @@
       "description": "The edbn Accordion component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2899,
-        "gzipped": 979,
-        "selfSize": 2899,
-        "selfGzip": 979
+        "minified": 3321,
+        "gzipped": 1150,
+        "selfSize": 3321,
+        "selfGzip": 1150
       },
       "dependencies": [
         {
@@ -42,10 +42,10 @@
       "description": "The edbn Alert Dialog component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 6547,
-        "gzipped": 1648,
-        "selfSize": 6547,
-        "selfGzip": 1648
+        "minified": 6677,
+        "gzipped": 1739,
+        "selfSize": 6677,
+        "selfGzip": 1739
       },
       "dependencies": [
         {
@@ -64,10 +64,10 @@
       "description": "The edbn Alert component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2183,
-        "gzipped": 764,
-        "selfSize": 2183,
-        "selfGzip": 764
+        "minified": 2595,
+        "gzipped": 901,
+        "selfSize": 2595,
+        "selfGzip": 901
       },
       "dependencies": [
         {
@@ -86,10 +86,10 @@
       "description": "The edbn Aspect Ratio component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 403,
-        "gzipped": 251,
-        "selfSize": 403,
-        "selfGzip": 251
+        "minified": 432,
+        "gzipped": 260,
+        "selfSize": 432,
+        "selfGzip": 260
       },
       "dependencies": [],
       "dependencyCount": 0
@@ -100,10 +100,10 @@
       "description": "The edbn Attachment component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 7218,
-        "gzipped": 1974,
-        "selfSize": 7218,
-        "selfGzip": 1974
+        "minified": 7701,
+        "gzipped": 2077,
+        "selfSize": 7701,
+        "selfGzip": 2077
       },
       "dependencies": [
         {
@@ -129,10 +129,10 @@
       "description": "The edbn Avatar component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3267,
-        "gzipped": 915,
-        "selfSize": 3267,
-        "selfGzip": 915
+        "minified": 4461,
+        "gzipped": 1391,
+        "selfSize": 4461,
+        "selfGzip": 1391
       },
       "dependencies": [
         {
@@ -151,10 +151,10 @@
       "description": "The edbn Badge component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3541,
-        "gzipped": 1243,
-        "selfSize": 3541,
-        "selfGzip": 1243
+        "minified": 3449,
+        "gzipped": 1213,
+        "selfSize": 3449,
+        "selfGzip": 1213
       },
       "dependencies": [
         {
@@ -180,10 +180,10 @@
       "description": "The edbn Breadcrumb component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2638,
-        "gzipped": 823,
-        "selfSize": 2638,
-        "selfGzip": 823
+        "minified": 2901,
+        "gzipped": 931,
+        "selfSize": 2901,
+        "selfGzip": 931
       },
       "dependencies": [
         {
@@ -209,10 +209,10 @@
       "description": "The edbn Bubble component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5577,
-        "gzipped": 1465,
-        "selfSize": 5577,
-        "selfGzip": 1465
+        "minified": 5758,
+        "gzipped": 1555,
+        "selfSize": 5758,
+        "selfGzip": 1555
       },
       "dependencies": [
         {
@@ -238,10 +238,10 @@
       "description": "The edbn Button Group component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2547,
-        "gzipped": 911,
-        "selfSize": 2547,
-        "selfGzip": 911
+        "minified": 2458,
+        "gzipped": 872,
+        "selfSize": 2458,
+        "selfGzip": 872
       },
       "dependencies": [
         {
@@ -267,10 +267,10 @@
       "description": "The edbn Button component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 6219,
-        "gzipped": 1479,
-        "selfSize": 6219,
-        "selfGzip": 1479
+        "minified": 5098,
+        "gzipped": 1404,
+        "selfSize": 5098,
+        "selfGzip": 1404
       },
       "dependencies": [
         {
@@ -296,10 +296,10 @@
       "description": "The edbn Calendar component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 9882,
-        "gzipped": 2607,
-        "selfSize": 9882,
-        "selfGzip": 2607
+        "minified": 10504,
+        "gzipped": 2832,
+        "selfSize": 10504,
+        "selfGzip": 2832
       },
       "dependencies": [
         {
@@ -339,12 +339,19 @@
       "description": "The edbn Carousel component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 6575,
-        "gzipped": 1918,
-        "selfSize": 6575,
-        "selfGzip": 1918
+        "minified": 7984,
+        "gzipped": 2479,
+        "selfSize": 7984,
+        "selfGzip": 2479
       },
       "dependencies": [
+        {
+          "name": "@base-ui/react",
+          "size": 0,
+          "gzip": 0,
+          "source": "unknown",
+          "note": "External package size is excluded from the local source measurement."
+        },
         {
           "name": "embla-carousel-react",
           "size": 0,
@@ -360,7 +367,7 @@
           "note": "External package size is excluded from the local source measurement."
         }
       ],
-      "dependencyCount": 2
+      "dependencyCount": 3
     },
     "static/chart": {
       "name": "chart",
@@ -368,10 +375,10 @@
       "description": "The edbn Chart component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 11057,
-        "gzipped": 3179,
-        "selfSize": 11057,
-        "selfGzip": 3179
+        "minified": 11325,
+        "gzipped": 3274,
+        "selfSize": 11325,
+        "selfGzip": 3274
       },
       "dependencies": [
         {
@@ -390,10 +397,10 @@
       "description": "The edbn Checkbox component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2069,
-        "gzipped": 751,
-        "selfSize": 2069,
-        "selfGzip": 751
+        "minified": 2329,
+        "gzipped": 872,
+        "selfSize": 2329,
+        "selfGzip": 872
       },
       "dependencies": [
         {
@@ -419,10 +426,10 @@
       "description": "The edbn Collapsible component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3283,
-        "gzipped": 1142,
-        "selfSize": 3283,
-        "selfGzip": 1142
+        "minified": 3869,
+        "gzipped": 1317,
+        "selfSize": 3869,
+        "selfGzip": 1317
       },
       "dependencies": [
         {
@@ -455,10 +462,10 @@
       "description": "The edbn Combobox component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 10603,
-        "gzipped": 2853,
-        "selfSize": 10603,
-        "selfGzip": 2853
+        "minified": 11450,
+        "gzipped": 3160,
+        "selfSize": 11450,
+        "selfGzip": 3160
       },
       "dependencies": [
         {
@@ -484,10 +491,10 @@
       "description": "The edbn Command component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 7946,
-        "gzipped": 2279,
-        "selfSize": 7946,
-        "selfGzip": 2279
+        "minified": 8269,
+        "gzipped": 2340,
+        "selfSize": 8269,
+        "selfGzip": 2340
       },
       "dependencies": [
         {
@@ -513,10 +520,10 @@
       "description": "The edbn Context Menu component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 13534,
-        "gzipped": 3099,
-        "selfSize": 13534,
-        "selfGzip": 3099
+        "minified": 14181,
+        "gzipped": 3175,
+        "selfSize": 14181,
+        "selfGzip": 3175
       },
       "dependencies": [
         {
@@ -542,10 +549,10 @@
       "description": "The edbn Dialog component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5519,
-        "gzipped": 1616,
-        "selfSize": 5519,
-        "selfGzip": 1616
+        "minified": 6866,
+        "gzipped": 2105,
+        "selfSize": 6866,
+        "selfGzip": 2105
       },
       "dependencies": [
         {
@@ -593,10 +600,10 @@
       "description": "The edbn Drawer component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 12337,
-        "gzipped": 2886,
-        "selfSize": 12337,
-        "selfGzip": 2886
+        "minified": 15182,
+        "gzipped": 3654,
+        "selfSize": 15182,
+        "selfGzip": 3654
       },
       "dependencies": [
         {
@@ -615,10 +622,10 @@
       "description": "The edbn Dropdown Menu component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 10289,
-        "gzipped": 2290,
-        "selfSize": 10289,
-        "selfGzip": 2290
+        "minified": 10919,
+        "gzipped": 2346,
+        "selfSize": 10919,
+        "selfGzip": 2346
       },
       "dependencies": [
         {
@@ -644,10 +651,10 @@
       "description": "The edbn Dropzone component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8511,
-        "gzipped": 2813,
-        "selfSize": 8511,
-        "selfGzip": 2813
+        "minified": 10387,
+        "gzipped": 3354,
+        "selfSize": 10387,
+        "selfGzip": 3354
       },
       "dependencies": [
         {
@@ -688,10 +695,10 @@
       "description": "The edbn Field component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 7042,
-        "gzipped": 1933,
-        "selfSize": 7042,
-        "selfGzip": 1933
+        "minified": 7302,
+        "gzipped": 2074,
+        "selfSize": 7302,
+        "selfGzip": 2074
       },
       "dependencies": [
         {
@@ -710,10 +717,10 @@
       "description": "The edbn Hover Card component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2208,
-        "gzipped": 767,
-        "selfSize": 2208,
-        "selfGzip": 767
+        "minified": 2326,
+        "gzipped": 807,
+        "selfSize": 2326,
+        "selfGzip": 807
       },
       "dependencies": [
         {
@@ -732,10 +739,10 @@
       "description": "The edbn Input Group component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8297,
-        "gzipped": 2282,
-        "selfSize": 8297,
-        "selfGzip": 2282
+        "minified": 9352,
+        "gzipped": 2696,
+        "selfSize": 9352,
+        "selfGzip": 2696
       },
       "dependencies": [
         {
@@ -754,10 +761,10 @@
       "description": "The edbn Input Otp component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2669,
-        "gzipped": 911,
-        "selfSize": 2669,
-        "selfGzip": 911
+        "minified": 2972,
+        "gzipped": 955,
+        "selfSize": 2972,
+        "selfGzip": 955
       },
       "dependencies": [
         {
@@ -783,10 +790,10 @@
       "description": "The edbn Input component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 1133,
-        "gzipped": 535,
-        "selfSize": 1133,
-        "selfGzip": 535
+        "minified": 1380,
+        "gzipped": 666,
+        "selfSize": 1380,
+        "selfGzip": 666
       },
       "dependencies": [
         {
@@ -805,9 +812,9 @@
       "description": "The edbn Item component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5249,
+        "minified": 5273,
         "gzipped": 1416,
-        "selfSize": 5249,
+        "selfSize": 5273,
         "selfGzip": 1416
       },
       "dependencies": [
@@ -848,10 +855,10 @@
       "description": "The edbn Label component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 508,
-        "gzipped": 304,
-        "selfSize": 508,
-        "selfGzip": 304
+        "minified": 576,
+        "gzipped": 314,
+        "selfSize": 576,
+        "selfGzip": 314
       },
       "dependencies": [],
       "dependencyCount": 0
@@ -862,10 +869,10 @@
       "description": "The edbn Marker component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2034,
-        "gzipped": 780,
-        "selfSize": 2034,
-        "selfGzip": 780
+        "minified": 2348,
+        "gzipped": 853,
+        "selfSize": 2348,
+        "selfGzip": 853
       },
       "dependencies": [
         {
@@ -891,10 +898,10 @@
       "description": "The edbn Mention component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 19823,
-        "gzipped": 6340,
-        "selfSize": 19823,
-        "selfGzip": 6340
+        "minified": 21030,
+        "gzipped": 6766,
+        "selfSize": 21030,
+        "selfGzip": 6766
       },
       "dependencies": [
         {
@@ -913,10 +920,10 @@
       "description": "The edbn Menubar component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 4878,
-        "gzipped": 1188,
-        "selfSize": 4878,
-        "selfGzip": 1188
+        "minified": 5248,
+        "gzipped": 1322,
+        "selfSize": 5248,
+        "selfGzip": 1322
       },
       "dependencies": [
         {
@@ -942,10 +949,10 @@
       "description": "The edbn Message Scroller component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8476,
-        "gzipped": 2313,
-        "selfSize": 8476,
-        "selfGzip": 2313
+        "minified": 8621,
+        "gzipped": 2692,
+        "selfSize": 8621,
+        "selfGzip": 2692
       },
       "dependencies": [
         {
@@ -978,10 +985,10 @@
       "description": "The edbn Message component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2913,
-        "gzipped": 831,
-        "selfSize": 2913,
-        "selfGzip": 831
+        "minified": 2928,
+        "gzipped": 834,
+        "selfSize": 2928,
+        "selfGzip": 834
       },
       "dependencies": [],
       "dependencyCount": 0
@@ -992,10 +999,10 @@
       "description": "The edbn Meter component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2250,
-        "gzipped": 834,
-        "selfSize": 2250,
-        "selfGzip": 834
+        "minified": 2337,
+        "gzipped": 870,
+        "selfSize": 2337,
+        "selfGzip": 870
       },
       "dependencies": [
         {
@@ -1014,10 +1021,10 @@
       "description": "The edbn Native Select component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2539,
-        "gzipped": 952,
-        "selfSize": 2539,
-        "selfGzip": 952
+        "minified": 2720,
+        "gzipped": 1029,
+        "selfSize": 2720,
+        "selfGzip": 1029
       },
       "dependencies": [
         {
@@ -1036,10 +1043,10 @@
       "description": "The edbn Navigation Menu component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 7343,
-        "gzipped": 1954,
-        "selfSize": 7343,
-        "selfGzip": 1954
+        "minified": 8114,
+        "gzipped": 2102,
+        "selfSize": 8114,
+        "selfGzip": 2102
       },
       "dependencies": [
         {
@@ -1072,10 +1079,10 @@
       "description": "The edbn Number Field component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5180,
-        "gzipped": 1562,
-        "selfSize": 5180,
-        "selfGzip": 1562
+        "minified": 5142,
+        "gzipped": 1548,
+        "selfSize": 5142,
+        "selfGzip": 1548
       },
       "dependencies": [
         {
@@ -1101,10 +1108,10 @@
       "description": "The edbn Pagination component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3030,
-        "gzipped": 936,
-        "selfSize": 3030,
-        "selfGzip": 936
+        "minified": 3672,
+        "gzipped": 1254,
+        "selfSize": 3672,
+        "selfGzip": 1254
       },
       "dependencies": [
         {
@@ -1123,10 +1130,10 @@
       "description": "The edbn Popover component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3108,
-        "gzipped": 1009,
-        "selfSize": 3108,
-        "selfGzip": 1009
+        "minified": 3164,
+        "gzipped": 1020,
+        "selfSize": 3164,
+        "selfGzip": 1020
       },
       "dependencies": [
         {
@@ -1145,10 +1152,10 @@
       "description": "The edbn Progress component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 1830,
-        "gzipped": 572,
-        "selfSize": 1830,
-        "selfGzip": 572
+        "minified": 2512,
+        "gzipped": 817,
+        "selfSize": 2512,
+        "selfGzip": 817
       },
       "dependencies": [
         {
@@ -1167,10 +1174,10 @@
       "description": "The edbn Questionnaire component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 10494,
-        "gzipped": 2033,
-        "selfSize": 10494,
-        "selfGzip": 2033
+        "minified": 10573,
+        "gzipped": 2092,
+        "selfSize": 10573,
+        "selfGzip": 2092
       },
       "dependencies": [
         {
@@ -1196,10 +1203,10 @@
       "description": "The edbn Radio Group component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 1968,
-        "gzipped": 709,
-        "selfSize": 1968,
-        "selfGzip": 709
+        "minified": 1990,
+        "gzipped": 741,
+        "selfSize": 1990,
+        "selfGzip": 741
       },
       "dependencies": [
         {
@@ -1218,10 +1225,10 @@
       "description": "The edbn Resizable component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 1634,
-        "gzipped": 581,
-        "selfSize": 1634,
-        "selfGzip": 581
+        "minified": 2129,
+        "gzipped": 719,
+        "selfSize": 2129,
+        "selfGzip": 719
       },
       "dependencies": [
         {
@@ -1240,10 +1247,10 @@
       "description": "The edbn Scroll Area component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2030,
-        "gzipped": 715,
-        "selfSize": 2030,
-        "selfGzip": 715
+        "minified": 2307,
+        "gzipped": 796,
+        "selfSize": 2307,
+        "selfGzip": 796
       },
       "dependencies": [
         {
@@ -1262,10 +1269,10 @@
       "description": "The edbn Select component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8521,
-        "gzipped": 2433,
-        "selfSize": 8521,
-        "selfGzip": 2433
+        "minified": 9071,
+        "gzipped": 2656,
+        "selfSize": 9071,
+        "selfGzip": 2656
       },
       "dependencies": [
         {
@@ -1291,10 +1298,10 @@
       "description": "The edbn Separator component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 571,
-        "gzipped": 305,
-        "selfSize": 571,
-        "selfGzip": 305
+        "minified": 601,
+        "gzipped": 326,
+        "selfSize": 601,
+        "selfGzip": 326
       },
       "dependencies": [
         {
@@ -1313,10 +1320,10 @@
       "description": "The edbn Sheet component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 7553,
-        "gzipped": 2164,
-        "selfSize": 7553,
-        "selfGzip": 2164
+        "minified": 10870,
+        "gzipped": 3168,
+        "selfSize": 10870,
+        "selfGzip": 3168
       },
       "dependencies": [
         {
@@ -1342,10 +1349,10 @@
       "description": "The edbn Sidebar component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 24044,
-        "gzipped": 5269,
-        "selfSize": 24044,
-        "selfGzip": 5269
+        "minified": 27374,
+        "gzipped": 6155,
+        "selfSize": 27374,
+        "selfGzip": 6155
       },
       "dependencies": [
         {
@@ -1392,10 +1399,10 @@
       "description": "The edbn Slider component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2383,
-        "gzipped": 859,
-        "selfSize": 2383,
-        "selfGzip": 859
+        "minified": 2968,
+        "gzipped": 1072,
+        "selfSize": 2968,
+        "selfGzip": 1072
       },
       "dependencies": [
         {
@@ -1414,10 +1421,10 @@
       "description": "The edbn Sonner component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2108,
-        "gzipped": 819,
-        "selfSize": 2108,
-        "selfGzip": 819
+        "minified": 2879,
+        "gzipped": 1146,
+        "selfSize": 2879,
+        "selfGzip": 1146
       },
       "dependencies": [
         {
@@ -1450,10 +1457,10 @@
       "description": "The edbn Spinner component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 349,
-        "gzipped": 246,
-        "selfSize": 349,
-        "selfGzip": 246
+        "minified": 374,
+        "gzipped": 268,
+        "selfSize": 374,
+        "selfGzip": 268
       },
       "dependencies": [
         {
@@ -1472,10 +1479,10 @@
       "description": "The edbn Switch component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 1951,
-        "gzipped": 735,
-        "selfSize": 1951,
-        "selfGzip": 735
+        "minified": 2098,
+        "gzipped": 782,
+        "selfSize": 2098,
+        "selfGzip": 782
       },
       "dependencies": [
         {
@@ -1494,10 +1501,10 @@
       "description": "The edbn Table component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2616,
-        "gzipped": 720,
-        "selfSize": 2616,
-        "selfGzip": 720
+        "minified": 3186,
+        "gzipped": 888,
+        "selfSize": 3186,
+        "selfGzip": 888
       },
       "dependencies": [],
       "dependencyCount": 0
@@ -1508,10 +1515,10 @@
       "description": "The edbn Tabs component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 4769,
-        "gzipped": 1638,
-        "selfSize": 4769,
-        "selfGzip": 1638
+        "minified": 5358,
+        "gzipped": 1771,
+        "selfSize": 5358,
+        "selfGzip": 1771
       },
       "dependencies": [
         {
@@ -1537,10 +1544,10 @@
       "description": "The edbn Text Link component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2415,
-        "gzipped": 973,
-        "selfSize": 2415,
-        "selfGzip": 973
+        "minified": 2407,
+        "gzipped": 967,
+        "selfSize": 2407,
+        "selfGzip": 967
       },
       "dependencies": [
         {
@@ -1566,10 +1573,10 @@
       "description": "The edbn Textarea component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 912,
-        "gzipped": 468,
-        "selfSize": 912,
-        "selfGzip": 468
+        "minified": 1053,
+        "gzipped": 540,
+        "selfSize": 1053,
+        "selfGzip": 540
       },
       "dependencies": [],
       "dependencyCount": 0
@@ -1580,10 +1587,10 @@
       "description": "The edbn Timeline component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5133,
-        "gzipped": 1726,
-        "selfSize": 5133,
-        "selfGzip": 1726
+        "minified": 5321,
+        "gzipped": 1792,
+        "selfSize": 5321,
+        "selfGzip": 1792
       },
       "dependencies": [
         {
@@ -1602,10 +1609,10 @@
       "description": "The edbn Toast component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8374,
-        "gzipped": 2112,
-        "selfSize": 8374,
-        "selfGzip": 2112
+        "minified": 9838,
+        "gzipped": 2717,
+        "selfSize": 9838,
+        "selfGzip": 2717
       },
       "dependencies": [
         {
@@ -1631,10 +1638,10 @@
       "description": "The edbn Toggle Group component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3302,
-        "gzipped": 947,
-        "selfSize": 3302,
-        "selfGzip": 947
+        "minified": 3528,
+        "gzipped": 1023,
+        "selfSize": 3528,
+        "selfGzip": 1023
       },
       "dependencies": [
         {
@@ -1660,10 +1667,10 @@
       "description": "The edbn Toggle component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 2355,
-        "gzipped": 875,
-        "selfSize": 2355,
-        "selfGzip": 875
+        "minified": 3110,
+        "gzipped": 1138,
+        "selfSize": 3110,
+        "selfGzip": 1138
       },
       "dependencies": [
         {
@@ -1689,10 +1696,10 @@
       "description": "The edbn Toolbar component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3630,
-        "gzipped": 1176,
-        "selfSize": 3630,
-        "selfGzip": 1176
+        "minified": 3940,
+        "gzipped": 1289,
+        "selfSize": 3940,
+        "selfGzip": 1289
       },
       "dependencies": [
         {

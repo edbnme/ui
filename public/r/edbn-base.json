@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "lib/utils.ts",
-      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { extendTailwindMerge } from \"tailwind-merge\"\n\n// edbn-base's size scale, so classes merge as Tailwind's own do: stock\n// tailwind-merge reads `text-small` as a text colour and drops it next to\n// `text-muted-foreground`, and keeps `h-control` beside a `className=\"h-9\"`\n// that should replace it.\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      text: [\"body\", \"small\", \"micro\", \"stat\", \"title\", \"headline\", \"display\"],\n      radius: [\"card\", \"panel\", \"control\", \"control-sm\", \"control-xs\"],\n      spacing: [\n        \"control\",\n        \"control-xs\",\n        \"control-sm\",\n        \"control-lg\",\n        \"control-touch\",\n        \"token\",\n      ],\n      container: [\"menu\", \"popover\", \"compact\", \"dialog\", \"wide\", \"page\"],\n    },\n  },\n})\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { extendTailwindMerge } from \"tailwind-merge\"\n\n// edbn-base's size scale, so classes merge as Tailwind's own do: stock\n// tailwind-merge reads `text-small` as a text colour and drops it next to\n// `text-muted-foreground`, and keeps `h-control` beside a `className=\"h-9\"`\n// that should replace it.\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      text: [\"body\", \"small\", \"micro\", \"stat\", \"title\", \"headline\", \"display\"],\n      radius: [\"card\", \"panel\", \"control\", \"control-sm\", \"control-xs\"],\n      spacing: [\n        \"control\",\n        \"control-xs\",\n        \"control-sm\",\n        \"control-lg\",\n        \"control-touch\",\n        \"token\",\n      ],\n      container: [\"menu\", \"popover\", \"compact\", \"dialog\", \"wide\", \"page\"],\n      shadow: [\"popup\", \"lift\"],\n    },\n  },\n})\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
       "type": "registry:lib",
       "target": "@lib/utils.ts"
     },
@@ -25,7 +25,7 @@
     },
     {
       "path": "hooks/use-mobile.ts",
-      "content": "import * as React from \"react\"\n\nimport { useUIWindow } from \"@/lib/ui-environment\"\n\nconst MOBILE_BREAKPOINT = 768\n\n/**\n * Below 768px. Read from the media query as the component renders, so a\n * client render never starts as desktop and flips after mounting. On the\n * server, and while hydrating server HTML, it's false.\n */\nexport function useIsMobile() {\n  const ownerWindow = useUIWindow()\n  const query = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`\n\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const mql = ownerWindow?.matchMedia?.(query)\n      if (!mql) return () => {}\n      mql.addEventListener(\"change\", onChange)\n      return () => mql.removeEventListener(\"change\", onChange)\n    },\n    [ownerWindow, query]\n  )\n\n  return React.useSyncExternalStore(\n    subscribe,\n    () => ownerWindow?.matchMedia?.(query).matches ?? false,\n    () => false\n  )\n}\n",
+      "content": "import * as React from \"react\"\n\nimport { useUIWindow } from \"@/lib/ui-environment\"\n\n// Tailwind's `md`, in the same unit, so this switches exactly where `md:` does\n// at any browser font size.\nconst MOBILE_QUERY = \"(width < 48rem)\"\n\n/**\n * Below the `md` breakpoint. Read from the media query as the component\n * renders, so a client render never starts as desktop and flips after\n * mounting. On the server, and while hydrating server HTML, it's false.\n */\nexport function useIsMobile() {\n  const ownerWindow = useUIWindow()\n\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const mql = ownerWindow?.matchMedia?.(MOBILE_QUERY)\n      if (!mql) return () => {}\n      mql.addEventListener(\"change\", onChange)\n      return () => mql.removeEventListener(\"change\", onChange)\n    },\n    [ownerWindow]\n  )\n\n  return React.useSyncExternalStore(\n    subscribe,\n    () => ownerWindow?.matchMedia?.(MOBILE_QUERY).matches ?? false,\n    () => false\n  )\n}\n",
       "type": "registry:hook",
       "target": "@hooks/use-mobile.ts"
     }
@@ -36,7 +36,13 @@
       "motion-duration-press": "140ms",
       "motion-duration-surface-in": "100ms",
       "motion-duration-surface-out": "100ms",
+      "motion-duration-hover": "100ms",
+      "motion-duration-disclosure": "150ms",
+      "motion-duration-move": "200ms",
+      "motion-duration-morph": "350ms",
+      "motion-duration-sheet": "450ms",
       "motion-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+      "motion-ease-morph": "cubic-bezier(0.22, 1, 0.36, 1)",
       "font-sans": "var(--font-sans)",
       "radius-sm": "calc(var(--radius) * 0.6)",
       "radius-md": "calc(var(--radius) * 0.8)",
@@ -85,7 +91,9 @@
       "container-compact": "20rem",
       "container-dialog": "24rem",
       "container-wide": "32rem",
-      "container-page": "72rem"
+      "container-page": "72rem",
+      "color-destructive-ink": "var(--destructive-ink)",
+      "animate-progress-indeterminate": "progress-indeterminate 1.4s cubic-bezier(0.4, 0.2, 0.6, 0.8) infinite"
     },
     "light": {
       "background": "#fafaf9",
@@ -103,6 +111,7 @@
       "accent": "#f1f1ef",
       "accent-foreground": "#121214",
       "destructive": "oklch(0.577 0.245 27.325)",
+      "destructive-ink": "color-mix(in oklch, var(--destructive), black 15%)",
       "border": "#dfded9",
       "input": "#d9d8d4",
       "control-edge": "#8b8a91",
@@ -141,6 +150,7 @@
       "accent": "#262624",
       "accent-foreground": "#f1f1ef",
       "destructive": "oklch(0.704 0.191 22.216)",
+      "destructive-ink": "color-mix(in oklch, var(--destructive), white 25%)",
       "border": "#32312d",
       "input": "#3b3a36",
       "control-edge": "#6f6d67",
@@ -183,7 +193,16 @@
         "stroke-width": "1.5"
       },
       ":where(button, select, [role=\"button\"], [role=\"checkbox\"], [role=\"radio\"], [role=\"switch\"], [role=\"tab\"]):not(:disabled, [data-disabled], [aria-disabled=\"true\"])": {
-        "cursor": "pointer"
+        "cursor": "pointer",
+        "touch-action": "manipulation"
+      }
+    },
+    "@keyframes progress-indeterminate": {
+      "from": {
+        "translate": "-100%"
+      },
+      "to": {
+        "translate": "250%"
       }
     },
     "@media (prefers-contrast: more)": {
