@@ -38,7 +38,7 @@ function MeterTrack({ className, ...props }: MeterPrimitive.Track.Props) {
     <MeterPrimitive.Track
       data-slot="meter-track"
       className={cn(
-        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-foreground/10",
+        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-foreground/10 forced-colors:outline forced-colors:outline-[CanvasText]",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function MeterIndicator({
     <MeterPrimitive.Indicator
       data-slot="meter-indicator"
       className={cn(
-        "h-full bg-primary transition-[width] duration-200 ease-(--motion-ease-out) motion-reduce:transition-none",
+        "h-full bg-primary transition-[width] duration-500 ease-(--motion-ease-out) motion-reduce:transition-none forced-colors:bg-[CanvasText]",
         className
       )}
       {...props}

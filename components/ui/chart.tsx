@@ -119,7 +119,18 @@ ${colorConfig
   )
 }
 
-const ChartTooltip = RechartsPrimitive.Tooltip
+// recharts glides for 400ms, which trails a moving pointer. This keeps up.
+function ChartTooltip({
+  animationDuration = 100,
+  ...props
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>) {
+  return (
+    <RechartsPrimitive.Tooltip
+      animationDuration={animationDuration}
+      {...props}
+    />
+  )
+}
 
 function ChartTooltipContent({
   active,

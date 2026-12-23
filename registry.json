@@ -612,6 +612,7 @@
       "title": "Carousel",
       "description": "The edbn Carousel component with the shared Instrument Sans and paper surface foundation.",
       "dependencies": [
+        "@base-ui/react@^1.10.0",
         "embla-carousel-react@^8.6.0",
         "lucide-react@^1.33.0"
       ],

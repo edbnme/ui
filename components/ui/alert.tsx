@@ -4,13 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-1 rounded-panel border border-transparent px-4 py-4 text-start text-body has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  "group/alert relative grid w-full gap-1 rounded-panel border border-transparent px-4 py-4 text-start text-body has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-card text-card-foreground",
         destructive:
-          "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+          "bg-card text-destructive-ink *:data-[slot=alert-description]:text-destructive-ink *:[svg]:text-current",
         muted: "bg-muted text-foreground",
       },
     },
@@ -40,7 +40,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
+        "col-start-1 group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
         className
       )}
       {...props}
@@ -56,7 +56,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        "text-small text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+        "col-start-1 text-small text-balance text-muted-foreground group-has-[>svg]/alert:col-start-2 md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
         className
       )}
       {...props}
@@ -64,11 +64,16 @@ function AlertDescription({
   )
 }
 
+// In its own column, so a long label narrows the text instead of covering it.
+// It takes no height, and the text keeps the room an icon button needs.
 function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-3 end-3", className)}
+      className={cn(
+        "col-start-2 row-start-1 -mt-1 -me-1 h-0 min-w-14 ps-2 text-end group-has-[>svg]/alert:col-start-3 group-has-[>svg]/alert:min-w-13",
+        className
+      )}
       {...props}
     />
   )
