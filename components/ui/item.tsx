@@ -35,7 +35,7 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-panel border text-body transition-[color,background-color] duration-(--motion-duration-press) outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [button,[role=button]]:text-start [a,button,[role=button]]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] [button,[role=button]]:aria-expanded:bg-foreground/[.04] [a,button,[role=button]]:active:bg-foreground/[.07] [a,button,[role=button]]:[@media(hover:hover)_and_(pointer:fine)]:active:bg-foreground/[.07]",
+  "group/item flex w-full flex-wrap items-center rounded-panel border text-body transition-[color,background-color] duration-(--motion-duration-hover) outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [button,[role=button]]:text-start [a,button,[role=button]]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] [button,[role=button]]:aria-expanded:bg-foreground/[.04] [a,button,[role=button]]:active:bg-foreground/[.07] [a,button,[role=button]]:[@media(hover:hover)_and_(pointer:fine)]:active:bg-foreground/[.07]",
   {
     variants: {
       variant: {

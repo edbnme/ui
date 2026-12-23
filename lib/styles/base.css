@@ -115,7 +115,8 @@
 
 /* A bar with no value yet: a short fill crosses the track and starts over. */
 @theme {
-    --animate-progress-indeterminate: progress-indeterminate 1.2s var(--motion-ease-in-out) infinite;
+    /* Slowest in the middle of the track, where the fill is whole. */
+    --animate-progress-indeterminate: progress-indeterminate 1.4s cubic-bezier(0.4, 0.2, 0.6, 0.8) infinite;
 
     @keyframes progress-indeterminate {
         from {
@@ -134,11 +135,13 @@
     --motion-duration-surface-in: 100ms;
     --motion-duration-surface-out: 100ms;
     /* Colour under the pointer; a panel or thumb that opens or slides in
-       place; a bar or rail that moves; a surface that changes size. */
+       place; a bar or rail that moves; a surface that changes size; a sheet
+       or drawer coming in from its edge. */
     --motion-duration-hover: 100ms;
     --motion-duration-disclosure: 150ms;
     --motion-duration-move: 200ms;
     --motion-duration-morph: 350ms;
+    --motion-duration-sheet: 450ms;
     --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --motion-ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
     /* Movement already on screen, and drawers and sheets (the iOS curve). */

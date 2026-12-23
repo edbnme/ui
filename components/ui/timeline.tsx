@@ -75,10 +75,11 @@ function TimelineIndicator({
 }) {
   const itemStatus = React.useContext(TimelineItemContext)
   const status = statusProp ?? itemStatus ?? "pending"
-  const [firstStatus] = React.useState(status)
+  const [shown, setShown] = React.useState({ status, changed: false })
+  if (shown.status !== status) setShown({ status, changed: true })
   const enter =
-    status !== firstStatus &&
-    "transition-[opacity,scale] duration-(--motion-duration-move) ease-(--motion-ease-out) starting:opacity-0 motion-safe:starting:scale-50"
+    shown.changed &&
+    "transition-[opacity,scale] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) starting:opacity-0 motion-safe:starting:scale-90"
   const text = label ?? statusLabels[status]
 
   return (

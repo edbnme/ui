@@ -78,7 +78,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 overflow-hidden rounded-panel border border-transparent px-4 py-3 text-body wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-[color,background-color] [button,a]:duration-(--motion-duration-press) [button,a]:active:bg-linear-to-t [button,a]:active:from-current/7 [button,a]:active:to-current/7 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "w-fit max-w-full min-w-0 overflow-hidden rounded-panel border border-transparent px-4 py-3 text-body wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-[color,background-color] [button,a]:duration-(--motion-duration-hover) [button,a]:active:bg-linear-to-t [button,a]:active:from-current/7 [button,a]:active:to-current/7 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           size === "sm" && "py-2.5",
           className
         ),

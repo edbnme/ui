@@ -153,7 +153,8 @@ function ToastClose({
 // An icon that changes, as when a promise settles, fades in; the one a toast
 // arrives with moves with the toast.
 function ToastIcon({ type }: { type: string | undefined }) {
-  const [firstType] = React.useState(type)
+  const [shown, setShown] = React.useState({ type, changed: false })
+  if (shown.type !== type) setShown({ type, changed: true })
   let icon: React.ReactNode = null
 
   if (type === "success") {
@@ -196,7 +197,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
       data-slot="toast-icon"
       className={cn(
         "shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        type !== firstType &&
+        shown.changed &&
           "transition-[opacity,scale] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) starting:opacity-0 motion-safe:starting:scale-90"
       )}
     >

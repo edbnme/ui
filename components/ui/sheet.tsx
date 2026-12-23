@@ -66,7 +66,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/20 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-[450ms] ease-(--motion-ease-drawer) select-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] motion-reduce:duration-(--motion-duration-surface-out) supports-[-webkit-touch-callout:none]:absolute supports-[-webkit-touch-callout:none]:min-h-dvh dark:bg-black/50",
+        "fixed inset-0 z-50 bg-black/20 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-(--motion-duration-sheet) ease-(--motion-ease-drawer) select-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] motion-reduce:duration-(--motion-duration-surface-out) supports-[-webkit-touch-callout:none]:absolute supports-[-webkit-touch-callout:none]:min-h-dvh dark:bg-black/50",
         className
       )}
       {...props}
@@ -105,7 +105,7 @@ function SheetContent({
           className={cn(
             // Base: Base UI's drawer timing. While swiped, Base UI turns the
             // transition off itself, so a release always animates.
-            "pointer-events-auto fixed z-50 flex max-h-(--sheet-max-height) flex-col gap-4 overflow-y-auto overscroll-contain bg-background text-body text-popover-foreground dark:bg-popover outline-none transition-transform duration-[450ms] ease-(--motion-ease-drawer) data-swiping:select-none motion-safe:data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] motion-reduce:transition-opacity motion-reduce:duration-(--motion-duration-surface-out) motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0 contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]",
+            "pointer-events-auto fixed z-50 flex max-h-(--sheet-max-height) flex-col gap-4 overflow-y-auto overscroll-contain bg-background text-body text-popover-foreground dark:bg-popover outline-none transition-transform duration-(--motion-duration-sheet) ease-(--motion-ease-drawer) data-swiping:select-none motion-safe:data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] motion-reduce:transition-opacity motion-reduce:duration-(--motion-duration-surface-out) motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0 contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]",
             // Viewport units only on iOS: Safari on a Mac drops the exit of
             // anything sized with them when the page's scrollbar comes back.
             "[--sheet-max-height:100%] supports-[-webkit-touch-callout:none]:[--sheet-max-height:100dvh]",

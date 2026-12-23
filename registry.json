@@ -42,6 +42,7 @@
           "motion-duration-disclosure": "150ms",
           "motion-duration-move": "200ms",
           "motion-duration-morph": "350ms",
+          "motion-duration-sheet": "450ms",
           "motion-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
           "motion-ease-morph": "cubic-bezier(0.22, 1, 0.36, 1)",
           "font-sans": "var(--font-sans)",
@@ -94,7 +95,7 @@
           "container-wide": "32rem",
           "container-page": "72rem",
           "color-destructive-ink": "var(--destructive-ink)",
-          "animate-progress-indeterminate": "progress-indeterminate 1.2s var(--motion-ease-in-out) infinite"
+          "animate-progress-indeterminate": "progress-indeterminate 1.4s cubic-bezier(0.4, 0.2, 0.6, 0.8) infinite"
         },
         "light": {
           "background": "#fafaf9",

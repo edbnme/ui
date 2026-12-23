@@ -454,7 +454,7 @@ function SidebarGroupAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-none transition-none group-data-[collapsible=icon]:hidden pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-none transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer) group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
           className
         ),
       },
@@ -601,9 +601,12 @@ function SidebarMenuAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-1 end-1 flex size-control-xs items-center justify-center rounded-control-xs p-0 text-sidebar-foreground ring-sidebar-ring outline-none transition-none group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
-          showOnHover &&
-            "group-focus-within/menu-item:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0 [@media(pointer:coarse)]:opacity-100",
+          "absolute top-1 end-1 flex size-control-xs items-center justify-center rounded-control-xs p-0 text-sidebar-foreground ring-sidebar-ring outline-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+          // It fades with the labels as the sidebar folds. One that shows on
+          // hover answers the pointer at once instead.
+          showOnHover
+            ? "group-focus-within/menu-item:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0 [@media(pointer:coarse)]:opacity-100"
+            : "transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer)",
           className
         ),
       },
@@ -626,7 +629,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute end-1 flex h-token min-w-5 items-center justify-center rounded-full px-1 text-micro text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "pointer-events-none absolute end-1 flex h-token min-w-5 items-center justify-center rounded-full px-1 text-micro text-sidebar-foreground tabular-nums select-none transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer) group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
         className
       )}
       {...props}
