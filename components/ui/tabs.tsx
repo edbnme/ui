@@ -53,13 +53,19 @@ function TabsList({
       className={cn(tabsListVariants({ variant }), className)}
       {...props}
     >
-      {/* One pill slides under the active tab. It moves by transform, so
-          the tabs never reflow, and it's placed before hydration, so it
-          never slides in from the start on load. */}
+      {/* One indicator slides to the active tab: the pill behind it, or the
+          line variant's underline, drawn as its ::after. It moves by
+          transform, so the tabs never reflow, and it's placed before
+          hydration, so it never slides in from the start on load. */}
       <TabsPrimitive.Indicator
         data-slot="tabs-indicator"
         renderBeforeHydration
-        className="absolute top-0 left-0 -z-1 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-[calc(var(--radius-control)-3px)] bg-popover shadow-[0_1px_2px_rgb(16_16_20/0.08)] transition-[translate,width,height] duration-150 ease-in-out group-data-[variant=line]/tabs-list:hidden motion-reduce:transition-none dark:bg-foreground/10 dark:shadow-none"
+        className={cn(
+          "absolute top-0 left-0 -z-1 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) transition-[translate,width,height] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-none",
+          variant === "line"
+            ? "after:absolute after:bg-foreground group-data-horizontal/tabs:after:inset-x-px group-data-horizontal/tabs:after:-bottom-1 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-px group-data-vertical/tabs:after:-end-0.75 group-data-vertical/tabs:after:w-0.5 forced-colors:after:bg-[CanvasText]"
+            : "rounded-[calc(var(--radius-control)-3px)] bg-popover shadow-[0_1px_2px_rgb(16_16_20/0.08)] dark:bg-foreground/10 dark:shadow-none"
+        )}
       />
       {children}
     </TabsPrimitive.List>
@@ -71,12 +77,12 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-3px)] border border-transparent px-3 py-0 text-body leading-5 whitespace-nowrap text-muted-foreground transition-none [@media(pointer:coarse)]:min-h-0 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-[variant=default]/tabs-list:data-active:shadow-none group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-3px)] border border-transparent px-3 py-0 text-body leading-5 whitespace-nowrap text-muted-foreground transition-none group-data-vertical/tabs:h-auto group-data-vertical/tabs:min-h-control-sm pointer-coarse:group-data-vertical/tabs:min-h-control-touch group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-[variant=default]/tabs-list:data-active:shadow-none group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
         "data-active:text-foreground",
-        // The underline belongs to the line variant only; in the pill it would
-        // hang 2px below the list and give a scrolling list a scrollbar.
-        "after:absolute after:bg-foreground after:opacity-0 after:transition-none group-data-[variant=default]/tabs-list:after:hidden group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-end-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        // Forced colors drop the pill's fill, so there the tab itself carries
+        // the highlight, with its label's colour, and the two can't part.
+        "forced-colors:group-data-[variant=default]/tabs-list:data-active:forced-color-adjust-none forced-colors:group-data-[variant=default]/tabs-list:data-active:bg-[Highlight]! forced-colors:group-data-[variant=default]/tabs-list:data-active:text-[HighlightText]! forced-colors:group-data-[variant=default]/tabs-list:data-active:outline-[CanvasText]!",
         className
       )}
       {...props}

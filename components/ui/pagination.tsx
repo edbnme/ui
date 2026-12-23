@@ -1,7 +1,8 @@
 import * as React from "react"
+import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -35,33 +36,35 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 
 type PaginationLinkProps = {
   isActive?: boolean
-} & Pick<React.ComponentProps<typeof Button>, "size"> &
+} & Pick<VariantProps<typeof buttonVariants>, "size"> &
   React.ComponentProps<"a">
 
+// A plain link that looks like a button: `<Button>` would announce it as one.
+// With aria-disabled, as on the first page's Previous, it keeps its look but
+// has nowhere to go, so it can't be focused or followed.
 function PaginationLink({
   className,
   isActive,
   size = "icon",
   ...props
 }: PaginationLinkProps) {
+  const disabled =
+    props["aria-disabled"] === true || props["aria-disabled"] === "true"
+
   return (
-    <Button
-      variant="ghost"
-      size={size}
+    <a
+      aria-current={isActive ? "page" : undefined}
+      data-slot="pagination-link"
+      data-active={isActive}
       className={cn(
+        buttonVariants({ variant: "ghost", size }),
         "tabular-nums",
-        isActive && "bg-foreground/[.07] text-foreground",
+        isActive &&
+          "bg-foreground/[.07] text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.07] forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]! forced-colors:outline-[CanvasText]!",
         className
       )}
-      nativeButton={false}
-      render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
-      }
+      {...props}
+      {...(disabled && { role: "link", href: undefined, onClick: undefined })}
     />
   )
 }
@@ -108,7 +111,6 @@ function PaginationEllipsis({
 }: React.ComponentProps<"span">) {
   return (
     <span
-      aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
         "flex size-control items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
@@ -116,8 +118,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <MoreHorizontalIcon
-      />
+      <MoreHorizontalIcon aria-hidden />
       <span className="sr-only">More pages</span>
     </span>
   )
