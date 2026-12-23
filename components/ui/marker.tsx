@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const markerVariants = cva(
-  "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-small text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
+  "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-small text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg:not([class*='size-'])]:size-4 [a]:rounded-[2px] [a]:underline [a]:underline-offset-3 [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
   {
     variants: {
       variant: {
@@ -60,7 +60,7 @@ function MarkerContent({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3 *:[a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
+        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:rounded-[2px] *:[a]:outline-none *:[a]:focus-visible:outline-2 *:[a]:focus-visible:outline-solid *:[a]:focus-visible:outline-offset-2 *:[a]:focus-visible:outline-ring *:[a]:underline *:[a]:underline-offset-3 *:[a]:[@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
         className
       )}
       {...props}

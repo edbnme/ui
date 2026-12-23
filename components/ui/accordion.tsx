@@ -3,10 +3,16 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 
-function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
+// Closed panels stay findable with the browser's find-in-page.
+function Accordion({
+  className,
+  hiddenUntilFound = true,
+  ...props
+}: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
+      hiddenUntilFound={hiddenUntilFound}
       className={cn("flex w-full flex-col", className)}
       {...props}
     />
@@ -33,31 +39,31 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-control border border-transparent min-h-control-touch py-2.25 text-start text-body leading-5 transition-none outline-none [@media(hover:hover)_and_(pointer:fine)]:hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-control border border-transparent min-h-control-touch py-2.25 text-start text-body leading-5 transition-none outline-none [@media(hover:hover)_and_(pointer:fine)]:hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 transition-transform duration-150 ease-out group-aria-expanded/accordion-trigger:rotate-180 motion-reduce:transition-none" />
+        <ChevronDownIcon data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 transition-transform duration-(--motion-duration-disclosure) ease-(--motion-ease-out) group-aria-expanded/accordion-trigger:rotate-180 motion-reduce:transition-none" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
 }
 
-// Panels ease open to their height with a fade, and stay findable with
-// the browser's find-in-page while closed.
+// Panels ease open to their height with a fade. They clip 4px outside their
+// edge, so the focus ring of a control at the edge shows whole. While closed
+// they hide instead: a clipped box leaves its last child's margin out of the
+// height Base UI measures.
 function AccordionContent({
   className,
   children,
-  hiddenUntilFound = true,
   ...props
 }: AccordionPrimitive.Panel.Props) {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      hiddenUntilFound={hiddenUntilFound}
-      className="h-(--accordion-panel-height) overflow-hidden transition-[height,opacity] duration-150 ease-out data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none text-body"
+      className="h-(--accordion-panel-height) flow-root overflow-clip [overflow-clip-margin:4px] transition-[height,opacity] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-opacity data-starting-style:h-0 data-starting-style:overflow-hidden data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:overflow-hidden data-ending-style:opacity-0 text-body"
       {...props}
     >
       <div

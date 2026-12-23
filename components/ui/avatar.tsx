@@ -18,7 +18,7 @@ function Avatar({
       data-size={size}
       className={cn(
         // eslint-disable-next-line no-restricted-syntax -- scale-exception: avatars are 24, 32 and 40px, sized as content rather than controls
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-foreground/10 data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "group/avatar relative flex size-8 shrink-0 rounded-full bg-muted select-none after:absolute after:inset-0 after:rounded-full after:border after:border-foreground/10 data-[size=lg]:size-10 data-[size=sm]:size-6",
         className
       )}
       {...props}
@@ -26,14 +26,28 @@ function Avatar({
   )
 }
 
-function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
+// A photo that had to load fades in over the avatar's fill. One the browser
+// already holds never reports "loading", so it is there from the first frame.
+function AvatarImage({
+  className,
+  onLoadingStatusChange,
+  ...props
+}: AvatarPrimitive.Image.Props) {
+  const [waited, setWaited] = React.useState(false)
+
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn(
-        "aspect-square size-full rounded-full object-cover",
+        "absolute inset-0 aspect-square size-full rounded-full object-cover data-error:opacity-0 data-loading:opacity-0",
+        waited &&
+          "transition-opacity duration-(--motion-duration-disclosure) ease-(--motion-ease-out) data-starting-style:opacity-0",
         className
       )}
+      onLoadingStatusChange={(status) => {
+        if (status === "loading") setWaited(true)
+        onLoadingStatusChange?.(status)
+      }}
       {...props}
     />
   )
@@ -60,7 +74,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
+        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none forced-colors:bg-[CanvasText] forced-colors:text-[Canvas]",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",

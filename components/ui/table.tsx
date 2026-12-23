@@ -4,11 +4,17 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+// The container scrolls sideways, so it is what a sticky header sticks to.
+// Give it a height with `containerClassName` and the header holds its place.
+function Table({
+  className,
+  containerClassName,
+  ...props
+}: React.ComponentProps<"table"> & { containerClassName?: string }) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className={cn("relative w-full overflow-x-auto", containerClassName)}
     >
       <table
         data-slot="table"
@@ -60,7 +66,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.03] has-aria-expanded:bg-foreground/[.04] data-[state=selected]:bg-foreground/[.05]",
+        "border-b border-border/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.03] has-aria-expanded:bg-foreground/[.04] data-[state=selected]:bg-foreground/[.05] forced-colors:data-[state=selected]:outline-2 forced-colors:data-[state=selected]:-outline-offset-2 forced-colors:data-[state=selected]:outline-[Highlight] [@media(hover:hover)_and_(pointer:fine)]:hover:has-aria-expanded:bg-foreground/[.05] [@media(hover:hover)_and_(pointer:fine)]:hover:data-[state=selected]:bg-foreground/[.07]",
         className
       )}
       {...props}
