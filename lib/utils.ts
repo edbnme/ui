@@ -19,6 +19,7 @@ const twMerge = extendTailwindMerge({
         "token",
       ],
       container: ["menu", "popover", "compact", "dialog", "wide", "page"],
+      shadow: ["popup", "lift"],
     },
   },
 })

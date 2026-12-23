@@ -15,7 +15,10 @@ Source of truth for all distributable UI components. This directory is a git sub
 - Generated components use `@base-ui/react` internally where applicable.
 - Styling uses `cn()` from `lib/utils.ts` and the semantic tokens in `lib/styles/base.css`. Instrument Sans, warm paper surfaces, and roomy controls are the defaults; consumers can override tokens and classes.
 - Keep primitive behavior and public props compatible with the pinned CLI output. Declare authored source in `LOCAL_UI_SOURCE_PATHS` so upstream synchronization preserves it.
-- Pointer popup transitions use the shared input-modality provider. Keyboard and programmatic changes are immediate; reduced motion uses short fades without moving surfaces.
+- Motion follows Base UI's own demos and runs on CSS transitions, so it can be interrupted. Take durations and curves from the `--motion-*` tokens in `lib/styles/base.css`.
+- Write travel (translate, scale, top) as `motion-safe:` instead of adding it and undoing it with `motion-reduce:`. Under reduced motion nothing moves, and opacity and colour still fade.
+- The gated hover variant sorts last in Tailwind, so it beats a plain `active:`, `data-*:` or base class. A pressed, selected or current style that must hold under the pointer needs a copy behind the same media variant.
+- A state drawn only with a background vanishes in forced colors. Give it a system colour: `Highlight` for on, `CanvasText` for marks, `GrayText` for tracks.
 - After changing a file, update `registry.json`, validate, and regenerate `public/r/`.
 
 ## Changing a component
