@@ -36,6 +36,8 @@ function MessageScroller({
   )
 }
 
+// A server-rendered chat arrives scrolled to its top, so it stays hidden until
+// the first scroll has put it in place.
 function MessageScrollerViewport({
   className,
   ...props
@@ -44,7 +46,7 @@ function MessageScrollerViewport({
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
       className={cn(
-        "size-full min-h-0 min-w-0 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring scroll-fade-b [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content data-autoscrolling:[scrollbar-color:transparent_transparent]",
+        "size-full min-h-0 min-w-0 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring scroll-fade-b [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content data-pending-scroll:invisible data-autoscrolling:[scrollbar-color:transparent_transparent]",
         className
       )}
       {...props}
@@ -65,6 +67,9 @@ function MessageScrollerContent({
   )
 }
 
+// Items off screen skip rendering, which also clips whatever hangs outside
+// them. Focus rings get 4px of room; an item with reactions on its bubble is
+// always rendered, so the reactions show whole.
 function MessageScrollerItem({
   className,
   scrollAnchor = false,
@@ -75,7 +80,7 @@ function MessageScrollerItem({
       data-slot="message-scroller-item"
       scrollAnchor={scrollAnchor}
       className={cn(
-        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto] [overflow-clip-margin:4px] has-data-[slot=bubble-reactions]:[content-visibility:visible]",
         className
       )}
       {...props}
@@ -83,10 +88,22 @@ function MessageScrollerItem({
   )
 }
 
+const messageScrollerButtonClassName =
+  "absolute inset-s-1/2 -translate-x-1/2 border-transparent bg-popover text-foreground shadow-popup transition-[color,background-color,opacity,scale] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_oklab,var(--popover),var(--foreground)_4%)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=false]:duration-(--motion-duration-surface-out) data-[direction=end]:bottom-4 data-[direction=start]:top-4 rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180"
+
 type MessageScrollerButtonProps = React.ComponentProps<
   typeof MessageScrollerPrimitive.Button
 > &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">
+
+function getViewport(button: HTMLElement | null) {
+  return (
+    button
+      ?.closest<HTMLElement>("[data-slot='message-scroller']")
+      ?.querySelector<HTMLElement>("[data-slot='message-scroller-viewport']") ??
+    null
+  )
+}
 
 function MessageScrollerButton(props: MessageScrollerButtonProps) {
   const environmentActive = useUIEnvironmentActive()
@@ -102,6 +119,7 @@ function DefaultMessageScrollerButton({
   direction = "end",
   className,
   children,
+  onClick,
   render,
   variant = "secondary",
   size = "icon-sm",
@@ -115,10 +133,17 @@ function DefaultMessageScrollerButton({
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute inset-s-1/2 -translate-x-1/2 border-transparent bg-popover text-foreground shadow-popup transition-opacity duration-(--motion-duration-surface-in) motion-reduce:duration-100 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_oklab,var(--popover),var(--foreground)_4%)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=false]:duration-(--motion-duration-surface-out) data-[active=false]:ease-(--motion-ease-out) data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=start]:top-4 rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        messageScrollerButtonClassName,
         className
       )}
       render={render ?? <Button variant={variant} size={size} />}
+      onClick={(event) => {
+        onClick?.(event)
+        // The button goes inert once it has done its job, so hand the
+        // keyboard's place to the list instead of dropping it.
+        if (!event.defaultPrevented)
+          getViewport(event.currentTarget)?.focus({ preventScroll: true })
+      }}
       {...props}
     >
       {children ?? (
@@ -151,17 +176,8 @@ function EnvironmentMessageScrollerButton({
   const buttonRef = React.useRef<HTMLButtonElement>(null)
   const [active, setActive] = React.useState(false)
 
-  const getViewport = React.useCallback(
-    () =>
-      buttonRef.current
-        ?.closest<HTMLElement>("[data-slot='message-scroller']")
-        ?.querySelector<HTMLElement>("[data-slot='message-scroller-viewport']") ??
-      null,
-    []
-  )
-
   React.useLayoutEffect(() => {
-    const viewport = getViewport()
+    const viewport = getViewport(buttonRef.current)
     if (!viewport) return
 
     const sync = () => {
@@ -178,21 +194,26 @@ function EnvironmentMessageScrollerButton({
     sync()
     viewport.addEventListener("scroll", sync, { passive: true })
     resizeObserver?.observe(viewport)
+    // The content grows under a still viewport while a reply streams in.
+    const content = viewport.querySelector(
+      "[data-slot='message-scroller-content']"
+    )
+    if (content) resizeObserver?.observe(content)
 
     return () => {
       viewport.removeEventListener("scroll", sync)
       resizeObserver?.disconnect()
     }
-  }, [direction, getViewport])
+  }, [direction])
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!active) return
     onClick?.(event)
     if (event.defaultPrevented) return
 
-    const viewport = getViewport()
+    const viewport = getViewport(buttonRef.current)
     if (!viewport) return
-    event.currentTarget.blur()
+    viewport.focus({ preventScroll: true })
     viewport.scrollTo({
       behavior,
       top: direction === "end" ? viewport.scrollHeight : 0,
@@ -224,7 +245,7 @@ function EnvironmentMessageScrollerButton({
         </>
       ),
       className: cn(
-        "absolute inset-s-1/2 -translate-x-1/2 border-transparent bg-popover text-foreground shadow-popup transition-opacity duration-(--motion-duration-surface-in) motion-reduce:duration-100 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_oklab,var(--popover),var(--foreground)_4%)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=false]:duration-(--motion-duration-surface-out) data-[active=false]:ease-(--motion-ease-out) data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=start]:top-4 rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        messageScrollerButtonClassName,
         className
       ),
       inert: active ? undefined : true,

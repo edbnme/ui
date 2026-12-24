@@ -49,7 +49,7 @@ function TimelineItem({
         data-status={status}
         aria-current={status === "running" ? "step" : undefined}
         className={cn(
-          "group/timeline-item relative grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3 not-last:pb-1.5 group-data-[connector=true]/timeline:not-last:pb-5 group-data-[connector=true]/timeline:not-last:before:absolute group-data-[connector=true]/timeline:not-last:before:start-[calc(0.5rem-0.5px)] group-data-[connector=true]/timeline:not-last:before:top-[calc(1lh+0.25rem)] group-data-[connector=true]/timeline:not-last:before:bottom-1 group-data-[connector=true]/timeline:not-last:before:w-px group-data-[connector=true]/timeline:not-last:before:bg-border",
+          "group/timeline-item relative grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3 not-last:pb-1.5 group-data-[connector=true]/timeline:not-last:pb-5 group-data-[connector=true]/timeline:not-last:before:absolute group-data-[connector=true]/timeline:not-last:before:start-[calc(0.5rem-0.5px)] group-data-[connector=true]/timeline:not-last:before:top-[calc(1lh+0.25rem)] group-data-[connector=true]/timeline:not-last:before:bottom-1 group-data-[connector=true]/timeline:not-last:before:w-px group-data-[connector=true]/timeline:not-last:before:bg-border forced-colors:group-data-[connector=true]/timeline:not-last:before:bg-[CanvasText]",
           className
         )}
         {...props}
@@ -75,10 +75,11 @@ function TimelineIndicator({
 }) {
   const itemStatus = React.useContext(TimelineItemContext)
   const status = statusProp ?? itemStatus ?? "pending"
-  const [firstStatus] = React.useState(status)
+  const [shown, setShown] = React.useState({ status, changed: false })
+  if (shown.status !== status) setShown({ status, changed: true })
   const enter =
-    status !== firstStatus &&
-    "transition-[opacity,scale] duration-200 ease-(--motion-ease-out) starting:scale-50 starting:opacity-0 motion-reduce:transition-none"
+    shown.changed &&
+    "transition-[opacity,scale] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) starting:opacity-0 motion-safe:starting:scale-90"
   const text = label ?? statusLabels[status]
 
   return (
@@ -106,7 +107,7 @@ function TimelineIndicator({
           ) : (
             <span
               key={status}
-              className="size-1 rounded-full bg-muted-foreground/40"
+              className="size-1 rounded-full bg-control-edge forced-colors:bg-[CanvasText]"
             />
           )}
       </span>
@@ -134,7 +135,7 @@ function TimelineTitle({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="timeline-title"
       className={cn(
-        "min-w-0 flex-1 truncate transition-colors duration-200 ease-(--motion-ease-out) motion-reduce:transition-none group-data-[status=done]/timeline-item:text-muted-foreground group-data-[status=pending]/timeline-item:text-muted-foreground",
+        "min-w-0 flex-1 truncate transition-colors duration-(--motion-duration-move) ease-(--motion-ease-out) group-data-[status=done]/timeline-item:text-muted-foreground group-data-[status=pending]/timeline-item:text-muted-foreground",
         className
       )}
       {...props}

@@ -52,7 +52,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full pointer-coarse:has-[>[role=checkbox],[role=radio],[role=switch]]:min-h-control-touch data-[invalid=true]:text-[color-mix(in_oklch,var(--destructive),black_15%)] dark:data-[invalid=true]:text-[color-mix(in_oklch,var(--destructive),white_25%)]",
+  "group/field flex w-full pointer-coarse:has-[>[role=checkbox],[role=radio],[role=switch]]:min-h-control-touch data-[invalid=true]:text-destructive-ink",
   {
     variants: {
       orientation: {
@@ -109,7 +109,12 @@ function FieldLabel({
       data-slot="field-label"
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-panel has-[>[data-slot=field]]:bg-foreground/[.04] has-[>[data-slot=field]]:has-data-checked:ring-1 has-[>[data-slot=field]]:has-data-checked:ring-inset has-[>[data-slot=field]]:has-data-checked:ring-primary has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.07] has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-solid has-[>[data-slot=field]]:has-[:focus-visible]:outline-offset-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-ring *:data-[slot=field]:p-4",
+        // The card draws the focus ring for the control inside it.
+        "has-[>[data-slot=field]]:[&_:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:outline-none",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+        // Wrapped lines sit 20px apart; the margins keep one line at 15px. A card
+        // needs none.
+        "-mt-0.5 -mb-0.75 leading-5 has-[>[data-slot=field]]:my-0",
         className
       )}
       {...props}
@@ -223,7 +228,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-small text-[color-mix(in_oklch,var(--destructive),black_15%)] dark:text-[color-mix(in_oklch,var(--destructive),white_25%)]", className)}
+      className={cn("text-small text-destructive-ink transition-opacity duration-(--motion-duration-disclosure) ease-(--motion-ease-out) starting:opacity-0", className)}
       {...props}
     >
       {content}

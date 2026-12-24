@@ -40,7 +40,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 min-h-dvh bg-black/20 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50",
+        "fixed inset-0 isolate z-50 bg-black/20 transition-opacity duration-(--motion-duration-disclosure) ease-(--motion-ease-out) data-starting-style:opacity-0 data-ending-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute supports-[-webkit-touch-callout:none]:min-h-dvh dark:bg-black/50",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 z-50 grid w-dialog max-w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] gap-5 overflow-y-auto overscroll-contain rounded-card bg-background p-6 text-body text-popover-foreground shadow-lift outline-none dark:bg-popover data-[size=sm]:max-w-compact transition-[top,scale,opacity] duration-(--motion-duration-surface-in) ease-out after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-black/5 after:opacity-0 after:transition-opacity after:duration-(--motion-duration-surface-in) data-starting-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-starting-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-ending-style:scale-[.96] data-ending-style:opacity-0 data-nested-dialog-open:after:opacity-100 dark:after:bg-black/30 motion-reduce:transition-opacity motion-reduce:data-starting-style:top-[calc(50%+1.25rem*var(--nested-dialogs))] motion-reduce:data-ending-style:top-[calc(50%+1.25rem*var(--nested-dialogs))] motion-reduce:data-starting-style:scale-[calc(1-0.1*var(--nested-dialogs))] motion-reduce:data-ending-style:scale-[calc(1-0.1*var(--nested-dialogs))] contrast-more:shadow-none contrast-more:outline contrast-more:outline-foreground forced-colors:outline forced-colors:outline-[CanvasText]",
+          "group/alert-dialog-content fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 z-50 grid w-dialog max-w-[calc(100%-2rem)] [--dialog-height:100%] supports-[-webkit-touch-callout:none]:[--dialog-height:100dvh] max-h-[calc(var(--dialog-height)-2rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] motion-reduce:[--nested-dialogs:0]! gap-5 overflow-y-auto overscroll-contain rounded-card bg-background p-6 text-body text-popover-foreground shadow-lift outline-none dark:bg-popover data-[size=sm]:max-w-compact transition-[top,scale,opacity] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-black/5 after:opacity-0 after:transition-opacity after:duration-(--motion-duration-surface-in) after:ease-(--motion-ease-out) motion-safe:data-starting-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] motion-safe:data-starting-style:scale-[.96] data-starting-style:opacity-0 motion-safe:data-ending-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] motion-safe:data-ending-style:scale-[.96] data-ending-style:opacity-0 data-nested-dialog-open:after:opacity-100 dark:after:bg-black/30 motion-reduce:transition-opacity contrast-more:shadow-none contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]",
           className
         )}
         {...props}
@@ -151,6 +151,7 @@ function AlertDialogDescription({
   )
 }
 
+// Doesn't close the dialog, so it can stay open while the work runs.
 function AlertDialogAction({
   className,
   ...props

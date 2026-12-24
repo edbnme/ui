@@ -102,7 +102,9 @@ function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {
       data-slot="toolbar-link"
       className={cn(
         textLinkVariants({ variant: "muted", underline: "hover" }),
-        "flex-none self-center px-1.5 text-small",
+        // 40px tall on touch: the area grows beside other items, the link
+        // itself grows when they are stacked.
+        "relative flex-none self-center px-1.5 text-small pointer-coarse:data-horizontal:after:absolute pointer-coarse:data-horizontal:after:inset-x-0 pointer-coarse:data-horizontal:after:-inset-y-2.5 pointer-coarse:data-vertical:py-2.5",
         className
       )}
       {...props}

@@ -1,13 +1,17 @@
 "use client"
 
-import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+// The press lives in the class, so a link or a library's own element styled
+// with buttonVariants() presses too. Joined segments would part from their
+// neighbours if they shrank, so they dim instead, as every button does under
+// reduced motion. A trigger that opens a popup holds still, since the popup
+// is anchored to it.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent pointer-coarse:min-h-control-touch pointer-coarse:min-w-control-touch text-body whitespace-nowrap outline-none select-none transition-[color,background-color,opacity,scale] duration-100 data-[pointer-pressed]:duration-(--motion-duration-press) ease-(--motion-ease-out) data-[pointer-pressed]:not-aria-[haspopup]:scale-[.97] motion-reduce:transition-[color,background-color,opacity] motion-reduce:duration-100 motion-reduce:data-[pointer-pressed]:not-aria-[haspopup]:scale-100 motion-reduce:data-[pointer-pressed]:opacity-80 data-pressed:not-aria-[haspopup]:not-aria-pressed:duration-(--motion-duration-press) data-pressed:not-aria-[haspopup]:not-aria-pressed:scale-[.97] motion-reduce:data-pressed:not-aria-[haspopup]:not-aria-pressed:scale-100 motion-reduce:data-pressed:not-aria-[haspopup]:not-aria-pressed:opacity-80 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent pointer-coarse:min-h-control-touch pointer-coarse:min-w-control-touch text-body whitespace-nowrap outline-none select-none transition-[color,background-color,opacity,scale] duration-(--motion-duration-hover) active:duration-(--motion-duration-press) ease-(--motion-ease-out) [--press-scale:.97] in-data-[slot=button-group]:[--press-scale:1] active:not-aria-[haspopup]:not-aria-disabled:scale-(--press-scale) in-data-[slot=button-group]:active:not-aria-[haspopup]:not-aria-disabled:opacity-80 motion-reduce:transition-[color,background-color,opacity] motion-reduce:[--press-scale:1] motion-reduce:active:not-aria-[haspopup]:not-aria-disabled:opacity-80 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -20,9 +24,9 @@ const buttonVariants = cva(
         ghost:
           "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground aria-expanded:bg-foreground/[.07] aria-expanded:text-foreground",
         destructive:
-          "bg-destructive/10 text-[color-mix(in_oklch,var(--destructive),black_15%)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/15 aria-expanded:bg-destructive/15 focus-visible:outline-destructive dark:bg-destructive/20 dark:text-[color-mix(in_oklch,var(--destructive),white_25%)] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/30",
+          "bg-destructive/10 text-destructive-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/15 aria-expanded:bg-destructive/15 focus-visible:outline-destructive dark:bg-destructive/20 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/30",
         "ghost-destructive":
-          "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[color-mix(in_oklch,var(--destructive),black_15%)] focus-visible:bg-destructive/10 focus-visible:text-[color-mix(in_oklch,var(--destructive),black_15%)] focus-visible:outline-destructive aria-expanded:bg-destructive/10 aria-expanded:text-[color-mix(in_oklch,var(--destructive),black_15%)] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/20 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:text-[color-mix(in_oklch,var(--destructive),white_25%)] dark:focus-visible:bg-destructive/20 dark:focus-visible:text-[color-mix(in_oklch,var(--destructive),white_25%)] dark:aria-expanded:bg-destructive/20 dark:aria-expanded:text-[color-mix(in_oklch,var(--destructive),white_25%)]",
+          "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive-ink focus-visible:bg-destructive/10 focus-visible:text-destructive-ink focus-visible:outline-destructive aria-expanded:bg-destructive/10 aria-expanded:text-destructive-ink dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/20 dark:focus-visible:bg-destructive/20 dark:aria-expanded:bg-destructive/20",
         link: "text-primary underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline",
       },
       size: {
@@ -56,40 +60,12 @@ function Button({
   variant = "default",
   size = "default",
   shape = "default",
-  onPointerDown,
-  onPointerUp,
-  onPointerCancel,
-  onPointerLeave,
-  onLostPointerCapture,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-  const [pointerPressed, setPointerPressed] = React.useState(false)
-
   return (
     <ButtonPrimitive
       data-slot="button"
-      data-pointer-pressed={pointerPressed || undefined}
       className={cn(buttonVariants({ variant, size, shape, className }))}
-      onPointerDown={(event) => {
-        if (event.button === 0) setPointerPressed(true)
-        onPointerDown?.(event)
-      }}
-      onPointerUp={(event) => {
-        setPointerPressed(false)
-        onPointerUp?.(event)
-      }}
-      onPointerCancel={(event) => {
-        setPointerPressed(false)
-        onPointerCancel?.(event)
-      }}
-      onPointerLeave={(event) => {
-        setPointerPressed(false)
-        onPointerLeave?.(event)
-      }}
-      onLostPointerCapture={(event) => {
-        setPointerPressed(false)
-        onLostPointerCapture?.(event)
-      }}
       {...props}
     />
   )

@@ -49,17 +49,17 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 gap-0 overflow-hidden rounded-card p-0 shadow-lift data-starting-style:top-[calc(33.333%+0.25rem)] data-ending-style:top-[calc(33.333%+0.25rem)] *:data-[slot=command]:shadow-none",
+          "top-1/3 translate-y-0 gap-0 overflow-hidden rounded-card p-0 shadow-lift motion-safe:data-starting-style:top-[calc(33.333%+0.25rem)] motion-safe:data-ending-style:top-[calc(33.333%+0.25rem)] max-sm:top-4 motion-safe:max-sm:data-starting-style:top-5 motion-safe:max-sm:data-ending-style:top-5 *:data-[slot=command]:shadow-none",
           className
         )}
         showCloseButton={showCloseButton}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -119,7 +119,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto text-body outline-none",
+        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain text-body outline-none",
         className
       )}
       {...props}
@@ -188,7 +188,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex min-h-8 cursor-default items-center gap-2 rounded-control px-3 py-2 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-primary data-selected:text-primary-foreground data-selected:**:text-current forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 has-data-[slot=command-item-description]:flex-wrap has-data-[slot=command-item-description]:gap-y-0.5 has-data-[slot=command-item-description]:leading-5",
+        "group/command-item relative flex min-h-8 cursor-default items-center gap-2 rounded-control px-3 py-2 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-primary data-selected:text-primary-foreground data-selected:**:text-current forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] forced-colors:data-selected:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 has-data-[slot=command-item-description]:flex-wrap has-data-[slot=command-item-description]:gap-y-0.5 has-data-[slot=command-item-description]:leading-5",
         className
       )}
       {...props}
@@ -207,7 +207,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ms-auto ps-4 text-small leading-4 text-muted-foreground group-data-selected/command-item:text-current group-data-selected/command-item:opacity-70",
+        "ms-auto ps-4 text-small leading-4 text-muted-foreground group-data-selected/command-item:text-current group-data-selected/command-item:opacity-70 forced-colors:group-data-selected/command-item:opacity-100",
         className
       )}
       {...props}
@@ -225,7 +225,7 @@ function CommandItemDescription({
     <span
       data-slot="command-item-description"
       className={cn(
-        "order-last min-w-0 basis-full truncate text-small leading-5 text-muted-foreground group-has-[>svg:first-child]/command-item:ps-6 group-data-selected/command-item:opacity-70",
+        "order-last min-w-0 basis-full truncate text-small leading-5 text-muted-foreground group-has-[>svg:first-child]/command-item:ps-6 group-data-selected/command-item:opacity-70 forced-colors:group-data-selected/command-item:opacity-100",
         className
       )}
       {...props}

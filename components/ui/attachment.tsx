@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-panel border border-transparent bg-card text-card-foreground transition-[color,background-color] duration-(--motion-duration-press) motion-reduce:transition-none focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-2 focus-within:outline-ring has-[>a,>button]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_4%)] data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-panel border border-transparent bg-card text-card-foreground transition-[color,background-color] duration-(--motion-duration-hover) has-[>a:focus-visible,>button:focus-visible]:outline-2 has-[>a:focus-visible,>button:focus-visible]:outline-solid has-[>a:focus-visible,>button:focus-visible]:outline-offset-2 has-[>a:focus-visible,>button:focus-visible]:outline-ring has-[>a:active,>button:active]:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] has-[>a,>button]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_4%)] [@media(hover:hover)_and_(pointer:fine)]:has-[>a:active,>button:active]:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
@@ -48,13 +48,13 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-control bg-background text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-control-sm group-data-[state=error]/attachment:bg-destructive/10 group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
+  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-control bg-background text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-control-sm group-data-[state=error]/attachment:bg-destructive/10 group-data-[state=error]/attachment:text-destructive-ink group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
         icon: "",
         image:
-          "opacity-60 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover",
+          "opacity-60 transition-opacity duration-(--motion-duration-move) ease-(--motion-ease-out) group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover",
       },
     },
     defaultVariants: {
@@ -118,7 +118,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "mt-0.5 block min-w-0 truncate text-small text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
+        "mt-0.5 block min-w-0 truncate text-small text-muted-foreground group-data-[state=error]/attachment:text-destructive-ink",
         "max-w-full",
         className
       )}
@@ -140,7 +140,7 @@ function AttachmentProgress({
     <Progress
       data-slot="attachment-progress"
       className={cn(
-        "min-w-0 flex-1 transition-[opacity,visibility] duration-300 motion-reduce:transition-none group-data-[state=done]/attachment:invisible group-data-[state=done]/attachment:opacity-0 group-data-[state=done]/attachment:delay-200 group-data-[state=error]/attachment:hidden group-data-[state=idle]/attachment:hidden",
+        "min-w-0 flex-1 transition-[opacity,visibility] duration-300 group-data-[state=done]/attachment:invisible group-data-[state=done]/attachment:opacity-0 group-data-[state=done]/attachment:delay-200 group-data-[state=error]/attachment:hidden group-data-[state=idle]/attachment:hidden",
         className
       )}
       {...props}
@@ -203,12 +203,14 @@ function AttachmentTrigger({
   })
 }
 
+// The 4px inset, pulled back out by the margin, is room for a card's focus
+// ring inside the scroll edge.
 function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="attachment-group"
       className={cn(
-        "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 no-scrollbar gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+        "-mx-1 flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 no-scrollbar gap-3 overflow-x-auto overscroll-x-contain p-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
         className
       )}
       {...props}

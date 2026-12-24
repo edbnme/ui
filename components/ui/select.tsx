@@ -21,11 +21,17 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   )
 }
 
+// Text, alone or after an icon, is laid out inline, since a flex row can't end
+// its own text in an ellipsis. The icon's offset centres it on the line. A
+// value with any other element in it, such as an avatar, stays a flex row.
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-start", className)}
+      className={cn(
+        "block flex-1 truncate text-start [&>svg]:relative [&>svg]:-top-[0.11em] [&>svg]:me-1.5 [&>svg]:inline-block has-[>:not(svg)]:flex has-[>:not(svg)]:items-center has-[>:not(svg)]:gap-1.5 has-[>:not(svg)]:[&>svg]:top-0 has-[>:not(svg)]:[&>svg]:me-0 [&>svg~span]:truncate",
+        className
+      )}
       {...props}
     />
   )
@@ -44,7 +50,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "group/select-trigger flex w-fit items-center justify-between gap-2 rounded-control border border-input bg-transparent ps-3 pe-2.25 text-body whitespace-nowrap outline-none select-none data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:gap-1.5 data-[size=sm]:rounded-control-sm data-[size=sm]:ps-2.5 data-[size=sm]:pe-1.75 data-[size=sm]:text-small pointer-coarse:min-h-control-touch focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-ring data-placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/select-trigger flex w-fit items-center justify-between gap-2 rounded-control border border-input bg-transparent ps-3 pe-2.25 text-body whitespace-nowrap outline-none select-none data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:gap-1.5 data-[size=sm]:rounded-control-sm data-[size=sm]:ps-2.5 data-[size=sm]:pe-1.75 data-[size=sm]:text-small pointer-coarse:min-h-control-touch focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-ring data-placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -93,13 +99,13 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "group/select-content relative isolate z-50 min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) data-starting-style:scale-[.98] data-starting-style:opacity-0 data-ending-style:scale-[.98] data-ending-style:opacity-0 data-ending-style:duration-(--motion-duration-surface-out) data-[side=none]:min-w-[calc(var(--anchor-width)+1.75rem)] data-[side=none]:transition-none data-[side=none]:data-starting-style:scale-none data-[side=none]:data-starting-style:opacity-100 motion-reduce:transition-opacity motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 contrast-more:shadow-none contrast-more:outline contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-[CanvasText]",
+            "group/select-content relative isolate z-50 min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale] duration-(--motion-duration-surface-in) ease-(--motion-ease-out) data-starting-style:scale-[.98] data-starting-style:opacity-0 data-ending-style:scale-[.98] data-ending-style:opacity-0 data-ending-style:duration-(--motion-duration-surface-out) data-[side=none]:min-w-[calc(var(--anchor-width)+1.75rem)] data-[side=none]:overflow-visible data-[side=none]:transition-none data-[side=none]:data-starting-style:scale-none data-[side=none]:data-starting-style:opacity-100 motion-reduce:transition-opacity motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 contrast-more:shadow-none contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]",
             className
           )}
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List className="relative max-h-(--available-height) scroll-py-6 overflow-y-auto overscroll-contain p-1">
+          <SelectPrimitive.List className="relative max-h-(--available-height) scroll-py-6 overflow-y-auto overscroll-contain rounded-[inherit] p-1">
             {children}
           </SelectPrimitive.List>
           <SelectScrollDownButton />
@@ -134,7 +140,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-8 w-full cursor-default items-center gap-2 rounded-control py-2 ps-2 pe-3 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-highlighted:bg-primary data-highlighted:text-primary-foreground data-highlighted:**:text-current data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex min-h-8 w-full cursor-default items-center gap-2 rounded-control py-2 ps-2 pe-3 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-highlighted:bg-primary data-highlighted:text-primary-foreground data-highlighted:**:text-current data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -174,7 +180,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 z-10 flex h-5 w-full cursor-default items-center justify-center bg-popover text-muted-foreground before:absolute before:inset-x-0 before:h-full before:content-[''] group-data-[side=none]/select-content:before:-top-full [&_svg:not([class*='size-'])]:size-3.5",
+        "top-0 z-10 flex h-5 w-full cursor-default items-center justify-center rounded-t-panel bg-popover text-muted-foreground before:absolute before:inset-x-0 before:h-full before:content-[''] group-data-[side=none]/select-content:before:-top-full [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
@@ -192,7 +198,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 z-10 flex h-5 w-full cursor-default items-center justify-center bg-popover text-muted-foreground before:absolute before:inset-x-0 before:h-full before:content-[''] group-data-[side=none]/select-content:before:-bottom-full [&_svg:not([class*='size-'])]:size-3.5",
+        "bottom-0 z-10 flex h-5 w-full cursor-default items-center justify-center rounded-b-panel bg-popover text-muted-foreground before:absolute before:inset-x-0 before:h-full before:content-[''] group-data-[side=none]/select-content:before:-bottom-full [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}

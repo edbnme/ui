@@ -91,7 +91,8 @@ function SidebarProvider({
         _setOpen(openState)
       }
 
-      // This sets the cookie to keep the sidebar state.
+      // The cookie remembers the state. A server that renders the sidebar reads
+      // it and passes it as defaultOpen, or a folded sidebar opens on reload.
       setUIDocumentCookie(
         ownerDocument,
         `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
@@ -110,6 +111,7 @@ function SidebarProvider({
     if (!ownerWindow || !keyboardShortcut) return
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.shiftKey || event.altKey) return
       const target = event.target as HTMLElement | null
       if (
         target?.isContentEditable ||
@@ -117,7 +119,7 @@ function SidebarProvider({
       )
         return
       if (
-        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+        event.key.toLowerCase() === SIDEBAR_KEYBOARD_SHORTCUT &&
         (event.metaKey || event.ctrlKey)
       ) {
         event.preventDefault()
@@ -238,7 +240,7 @@ function Sidebar({
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear motion-reduce:transition-none",
+          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-(--motion-duration-move) ease-(--motion-ease-drawer) motion-reduce:transition-none",
           "group-data-[collapsible=offcanvas]:w-0",
           "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
@@ -246,11 +248,13 @@ function Sidebar({
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
       />
+      {/* Folded away, the panel slides out by its own width, so nothing in it
+          is laid out again on the way. */}
       <div
         data-slot="sidebar-container"
         data-side={side}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear motion-reduce:transition-none data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[translate,width] duration-(--motion-duration-move) ease-(--motion-ease-drawer) motion-reduce:transition-none data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-translate-x-full data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:translate-x-full md:flex",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
@@ -259,10 +263,12 @@ function Sidebar({
         )}
         {...props}
       >
+        {/* Once it's off screen it's hidden too, which takes its links out of
+            the tab order. The rail stays, to bring it back. */}
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-panel group-data-[variant=floating]:shadow-popup"
+          className="flex size-full flex-col bg-sidebar transition-[visibility] duration-(--motion-duration-move) motion-reduce:transition-none group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-panel group-data-[variant=floating]:shadow-popup"
         >
           {children}
         </div>
@@ -276,7 +282,7 @@ function SidebarTrigger({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar()
+  const { toggleSidebar, isMobile, open, openMobile } = useSidebar()
 
   return (
     <Button
@@ -284,7 +290,9 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
-      className={cn(className)}
+      aria-expanded={isMobile ? openMobile : open}
+      // An open sidebar is the resting state, not a held button.
+      className={cn("aria-expanded:bg-transparent", className)}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
@@ -302,6 +310,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
 
   return (
     <button
+      type="button"
       data-sidebar="rail"
       data-slot="sidebar-rail"
       aria-label="Toggle Sidebar"
@@ -309,7 +318,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear motion-reduce:transition-none group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] [@media(hover:hover)_and_(pointer:fine)]:hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+        "visible absolute inset-y-0 z-20 hidden w-4 transition-[background-color] duration-(--motion-duration-hover) group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] [@media(hover:hover)_and_(pointer:fine)]:hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full [@media(hover:hover)_and_(pointer:fine)]:hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -327,7 +336,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-panel md:peer-data-[variant=inset]:shadow-popup md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2",
+        "relative flex w-full min-w-0 flex-1 flex-col bg-background transition-[margin-inline-start] duration-(--motion-duration-move) ease-(--motion-ease-drawer) motion-reduce:transition-none md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-panel md:peer-data-[variant=inset]:shadow-popup md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2",
         className
       )}
       {...props}
@@ -420,7 +429,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-8 shrink-0 items-center rounded-control px-2 text-small text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear motion-reduce:transition-none group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+          "flex h-8 shrink-0 items-center rounded-control px-2 text-small text-sidebar-foreground/70 ring-sidebar-ring outline-none transition-[margin,opacity] duration-(--motion-duration-move) ease-(--motion-ease-drawer) motion-reduce:transition-opacity group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
           className
         ),
       },
@@ -444,7 +453,7 @@ function SidebarGroupAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-none group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-none transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer) group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground [&>svg]:size-4 [&>svg]:shrink-0",
           className
         ),
       },
@@ -494,8 +503,11 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+// A row stays as wide as the panel through the fold, so its fill never parts
+// from the edge: folding, it takes its icon width only at the end (step-end);
+// unfolding, it's full width from the start.
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-control p-2 text-start text-body ring-sidebar-ring outline-hidden transition-[width,height,padding] motion-reduce:transition-none group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:[&>span:last-child]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent data-open:[@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-control p-2 text-start text-body ring-sidebar-ring outline-none transition-[height,padding] duration-(--motion-duration-move) ease-(--motion-ease-drawer) motion-reduce:transition-none motion-safe:group-data-[collapsible=icon]:transition-[width,height,padding] group-data-[collapsible=icon]:ease-[step-end,var(--motion-ease-drawer),var(--motion-ease-drawer)] group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:transition-opacity [&>span:last-child]:duration-(--motion-duration-move) [&>span:last-child]:ease-(--motion-ease-drawer) group-data-[collapsible=icon]:[&>span:last-child]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent data-open:[@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground forced-colors:data-active:forced-color-adjust-none forced-colors:data-active:bg-[Highlight]! forced-colors:data-active:text-[HighlightText]! forced-colors:data-active:**:text-[HighlightText]! forced-colors:data-active:outline-[CanvasText]! [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
@@ -535,6 +547,9 @@ function SidebarMenuButton({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
+        // Links come in through `render`. Without one this is a button, such as
+        // a parent whose rows are folded away, and that isn't the page itself.
+        "aria-current": isActive ? (render ? "page" : "true") : undefined,
         className: cn(sidebarMenuButtonVariants({ variant, size }), className),
       },
       props
@@ -559,14 +574,14 @@ function SidebarMenuButton({
   }
 
   return (
-    <Tooltip>
+    // Only a folded row needs its name shown. `hidden: false` shows it always.
+    <Tooltip
+      disabled={
+        (state !== "collapsed" || isMobile) && tooltip.hidden !== false
+      }
+    >
       {comp}
-      <TooltipContent
-        side="right"
-        align="center"
-        hidden={state !== "collapsed" || isMobile}
-        {...tooltip}
-      />
+      <TooltipContent side="right" align="center" {...tooltip} />
     </Tooltip>
   )
 }
@@ -585,9 +600,12 @@ function SidebarMenuAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-1 end-1 flex size-control-xs items-center justify-center rounded-control-xs p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-none group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
-          showOnHover &&
-            "group-focus-within/menu-item:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0 [@media(pointer:coarse)]:opacity-100",
+          "absolute top-1 end-1 flex size-control-xs items-center justify-center rounded-control-xs p-0 text-sidebar-foreground ring-sidebar-ring outline-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground forced-colors:peer-data-active/menu-button:forced-color-adjust-none forced-colors:peer-data-active/menu-button:text-[HighlightText]! forced-colors:peer-data-active/menu-button:bg-transparent! [&>svg]:size-4 [&>svg]:shrink-0",
+          // It fades with the labels as the sidebar folds. One that shows on
+          // hover answers the pointer at once instead.
+          showOnHover
+            ? "group-focus-within/menu-item:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0 [@media(pointer:coarse)]:opacity-100"
+            : "transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer)",
           className
         ),
       },
@@ -610,7 +628,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute end-1 flex h-token min-w-5 items-center justify-center rounded-full px-1 text-micro text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "pointer-events-none absolute end-1 flex h-token min-w-5 items-center justify-center rounded-full px-1 text-micro text-sidebar-foreground tabular-nums select-none transition-[opacity,visibility] duration-(--motion-duration-move) ease-(--motion-ease-drawer) group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground forced-colors:peer-data-active/menu-button:forced-color-adjust-none forced-colors:peer-data-active/menu-button:text-[HighlightText]!",
         className
       )}
       {...props}
@@ -699,8 +717,9 @@ function SidebarMenuSubButton({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
+        "aria-current": isActive ? "page" : undefined,
         className: cn(
-          "flex h-control min-w-0 pointer-coarse:min-h-control-touch -translate-x-px items-center gap-2 overflow-hidden rounded-control px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-body data-[size=sm]:text-small data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+          "flex h-control min-w-0 pointer-coarse:min-h-control-touch -translate-x-px items-center gap-2 overflow-hidden rounded-control px-2 text-sidebar-foreground ring-sidebar-ring outline-none group-data-[collapsible=icon]:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sidebar-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-body data-[size=sm]:text-small data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground forced-colors:data-active:forced-color-adjust-none forced-colors:data-active:bg-[Highlight]! forced-colors:data-active:text-[HighlightText]! forced-colors:data-active:**:text-[HighlightText]! forced-colors:data-active:outline-[CanvasText]! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
           className
         ),
       },

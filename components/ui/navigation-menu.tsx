@@ -59,7 +59,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center gap-1 rounded-control px-3 text-body outline-none select-none pointer-coarse:h-control-touch [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] data-popup-open:bg-foreground/[.07] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center gap-1 rounded-control px-3 text-body outline-none select-none pointer-coarse:h-control-touch [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] data-popup-open:bg-foreground/[.07] [@media(hover:hover)_and_(pointer:fine)]:hover:data-popup-open:bg-foreground/[.07] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
 )
 
 function NavigationMenuTrigger({
@@ -74,13 +74,15 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="relative top-px size-3.5 text-muted-foreground transition-transform duration-200 ease-(--motion-ease-out) motion-reduce:transition-none group-data-popup-open/navigation-menu-trigger:rotate-180" aria-hidden="true" />
+      <ChevronDownIcon className="relative top-px size-3.5 text-muted-foreground transition-transform duration-(--motion-duration-move) ease-(--motion-ease-out) motion-reduce:transition-none group-data-popup-open/navigation-menu-trigger:rotate-180" aria-hidden="true" />
     </NavigationMenuPrimitive.Trigger>
   )
 }
 
 // Moving between menus slides the new content in from the side it came
-// from while the panel morphs to its size (Base UI's timing).
+// from while the panel morphs to its size (Base UI's timing). Content keeps
+// its own size meanwhile and the panel clips it, so its text never rewraps
+// and it only scrolls when it's taller than the space on screen.
 function NavigationMenuContent({
   className,
   ...props
@@ -89,7 +91,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "h-full w-auto p-1 transition-[opacity,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2 data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2 motion-reduce:translate-x-0 motion-reduce:transition-opacity group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-popup",
+        "max-h-(--available-height) w-max max-w-(--available-width) overflow-y-auto p-1 transition-[opacity,translate] duration-(--motion-duration-morph) ease-(--motion-ease-morph) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:data-[activation-direction=left]:-translate-x-1/2 motion-safe:data-starting-style:data-[activation-direction=right]:translate-x-1/2 motion-safe:data-ending-style:data-[activation-direction=left]:translate-x-1/2 motion-safe:data-ending-style:data-[activation-direction=right]:-translate-x-1/2 motion-reduce:transition-opacity group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-popup",
         className
       )}
       {...props}
@@ -117,12 +119,12 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:content-[''] data-instant:transition-none data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2 data-[side=bottom]:before:h-2 data-[side=top]:before:inset-x-0 data-[side=top]:before:-bottom-2 data-[side=top]:before:h-2 data-[side=left]:before:inset-y-0 data-[side=left]:before:-right-2 data-[side=left]:before:w-2 data-[side=right]:before:inset-y-0 data-[side=right]:before:-left-2 data-[side=right]:before:w-2 motion-reduce:transition-none",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-(--motion-duration-morph) ease-(--motion-ease-morph) before:absolute before:content-[''] data-instant:transition-none data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2 data-[side=bottom]:before:h-2 data-[side=top]:before:inset-x-0 data-[side=top]:before:-bottom-2 data-[side=top]:before:h-2 data-[side=left]:before:inset-y-0 data-[side=left]:before:-right-2 data-[side=left]:before:w-2 data-[side=right]:before:inset-y-0 data-[side=right]:before:-left-2 data-[side=right]:before:w-2 motion-reduce:transition-none",
           className
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale,width,height] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] data-starting-style:scale-90 data-starting-style:opacity-0 data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[ease] data-instant:transition-none motion-reduce:transition-opacity contrast-more:shadow-none contrast-more:outline contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:outline forced-colors:outline-[CanvasText]">
+        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) max-h-(--available-height) w-(--popup-width) origin-(--transform-origin) rounded-panel bg-popover text-popover-foreground shadow-popup outline-none transition-[opacity,scale,width,height] duration-(--motion-duration-morph) ease-(--motion-ease-morph) motion-safe:data-starting-style:scale-90 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--motion-duration-disclosure) data-ending-style:ease-[ease] motion-reduce:transition-opacity contrast-more:shadow-none contrast-more:outline contrast-more:outline-solid contrast-more:outline-foreground forced-colors:bg-[Canvas] forced-colors:outline forced-colors:outline-solid forced-colors:outline-[CanvasText]">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
@@ -138,7 +140,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex min-h-control items-center gap-2 rounded-control px-3 py-1.5 text-body leading-5 outline-none pointer-coarse:min-h-control-touch [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-foreground/[.07] [&_svg:not([class*='size-'])]:size-4",
+        "flex min-h-control items-center gap-2 rounded-control px-3 py-1.5 text-body leading-5 outline-none pointer-coarse:min-h-control-touch [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-foreground/[.07] [@media(hover:hover)_and_(pointer:fine)]:hover:data-active:bg-foreground/[.07] forced-colors:data-active:forced-color-adjust-none forced-colors:data-active:bg-[Highlight]! forced-colors:data-active:text-[HighlightText] forced-colors:data-active:focus-visible:outline-[HighlightText] [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

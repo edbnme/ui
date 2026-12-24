@@ -70,7 +70,10 @@ function MenubarTrigger({
   )
 }
 
+// Moving along the bar swaps one menu for the next at once, so scanning it
+// reads as one surface; opening the first menu and closing the last still fade.
 function MenubarContent({
+  className,
   align = "start",
   alignOffset = -4,
   sideOffset = 8,
@@ -79,6 +82,10 @@ function MenubarContent({
   return (
     <DropdownMenuContent
       data-slot="menubar-content"
+      className={cn(
+        "data-[instant=group]:transition-none data-[instant=group]:data-starting-style:scale-100 data-[instant=group]:data-starting-style:opacity-100",
+        className
+      )}
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}

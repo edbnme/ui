@@ -26,7 +26,7 @@ function InputGroup({
       data-variant={variant}
       role="group"
       className={cn(
-        "group/input-group relative flex h-control w-full min-w-0 items-center rounded-control border border-input bg-transparent pointer-coarse:min-h-control-touch transition-[color,background-color] duration-(--motion-duration-press) motion-reduce:transition-none outline-none has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:outline-1 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:-outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
+        "group/input-group relative flex h-control w-full min-w-0 items-center rounded-control border border-input bg-transparent pointer-coarse:min-h-control-touch transition-[color,background-color] duration-(--motion-duration-press) ease-(--motion-ease-out) outline-none has-[[data-slot=input-group-control]:disabled]:opacity-50 data-[disabled=true]:opacity-50 has-[[data-slot=input-group-control]:autofill]:bg-muted has-[[data-slot=input-group-control]:focus-visible]:outline-1 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:-outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
         variant === "composer" &&
           "h-auto items-end gap-2 rounded-card border-transparent bg-muted py-2 ps-4 pe-2 pointer-coarse:h-auto *:data-[align^=inline]:m-0! *:data-[align^=inline]:p-0! has-[>[data-align^=block]]:items-stretch has-[>[data-align^=block]]:gap-0 has-[>[data-align^=block]]:p-0 *:data-[align=block-start]:px-4! *:data-[align=block-start]:pt-3! *:data-[align=block-start]:pb-0! *:data-[align=block-end]:px-2! *:data-[align=block-end]:pt-0! *:data-[align=block-end]:pb-2!",
         className
@@ -36,8 +36,19 @@ function InputGroup({
   )
 }
 
+// A press on an addon belongs to the field, unless it lands on a control inside
+// the addon (Base UI draws its checkbox and switch as focusable spans) or in a
+// popup opened from one, whose events reach the addon through React.
+function pressesField(addon: HTMLElement, target: EventTarget) {
+  if (!(target instanceof Element) || !addon.contains(target)) return false
+  const control = target.closest(
+    "a, button, input, label, select, textarea, [tabindex]"
+  )
+  return !control || control.contains(addon)
+}
+
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-body text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-control-xs [&>svg:not([class*='size-'])]:size-4",
+  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-body text-muted-foreground select-none [&>kbd]:rounded-control-xs [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       align: {
@@ -68,10 +79,13 @@ function InputGroupAddon({
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
+      onMouseDown={(e) => {
+        // Keeps the focus where it is, or the field would blur on the press
+        // and take it back on the click.
+        if (pressesField(e.currentTarget, e.target)) e.preventDefault()
+      }}
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) {
-          return
-        }
+        if (!pressesField(e.currentTarget, e.target)) return
         const group = e.currentTarget.parentElement
         ;(
           group?.querySelector<HTMLElement>(
@@ -85,7 +99,9 @@ function InputGroupAddon({
 }
 
 const inputGroupButtonVariants = cva(
-  "flex items-center gap-2 text-body shadow-none",
+  // The field dims as one when its control is disabled, so its buttons don't
+  // dim again.
+  "flex items-center gap-2 text-body shadow-none group-has-[[data-slot=input-group-control]:disabled]/input-group:opacity-100",
   {
     variants: {
       size: {
@@ -153,7 +169,7 @@ function InputGroupInput({
     <Input
       data-slot="input-group-control"
       className={cn(
-        "h-full flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 pointer-coarse:h-full focus-visible:ring-0 focus-visible:outline-none aria-invalid:ring-0",
+        "h-full flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 autofill:rounded-[inherit] pointer-coarse:h-full focus-visible:ring-0 focus-visible:outline-none disabled:opacity-100 aria-invalid:ring-0",
         className
       )}
       {...props}
@@ -169,7 +185,7 @@ function InputGroupTextarea({
     <Textarea
       data-slot="input-group-control"
       className={cn(
-        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 focus-visible:outline-none aria-invalid:ring-0",
+        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 autofill:rounded-[inherit] focus-visible:ring-0 focus-visible:outline-none disabled:opacity-100 aria-invalid:ring-0",
         // In a composer the field grows with its text, then scrolls: from
         // one line beside the send button up to five, or in the stacked
         // layout from a touch-height row up to about six.

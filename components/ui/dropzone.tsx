@@ -41,6 +41,7 @@ function Dropzone({
   multiple = true,
   disabled = false,
   name,
+  files,
   children,
   onClick,
   onKeyDown,
@@ -52,15 +53,27 @@ function Dropzone({
 }: Omit<React.ComponentProps<"div">, "onDrop"> & {
   mode?: "area" | "overlay"
   onFiles?: (files: File[]) => void
-  /** Passed to the file dialog, as on `<input type="file">`. */
+  /**
+   * Filters the file dialog, as on `<input type="file">`. It doesn't filter
+   * drops: a dropped file of any type reaches `onFiles`, so check there.
+   */
   accept?: string
   multiple?: boolean
   disabled?: boolean
-  /** The hidden file input's name, for a form that posts the files. */
+  /**
+   * Posts the files with the form around it, under this name. As with a native
+   * file input, each pick or drop replaces the last.
+   */
   name?: string
+  /**
+   * With `name`, the files to post, for a list that people can add to or
+   * remove from: keep it in state and pass it back here.
+   */
+  files?: File[]
   onDrop?: React.DragEventHandler<HTMLDivElement>
 }) {
   const input = React.useRef<HTMLInputElement>(null)
+  const posted = React.useRef<HTMLInputElement>(null)
   const depth = React.useRef(0)
   const [dragging, setDragging] = React.useState(false)
   const [triggers, setTriggers] = React.useState(0)
@@ -79,9 +92,22 @@ function Dropzone({
     [open, dragging, disabled, registerTrigger]
   )
 
+  const post = (next: File[]) => {
+    if (!posted.current) return
+    const transfer = new DataTransfer()
+    for (const file of next) transfer.items.add(file)
+    posted.current.files = transfer.files
+  }
+
+  React.useEffect(() => {
+    if (files) post(files)
+  }, [files, name])
+
   const take = (list: FileList | null) => {
-    const files = Array.from(list ?? [])
-    if (files.length > 0) onFiles?.(multiple ? files : files.slice(0, 1))
+    const taken = Array.from(list ?? []).slice(0, multiple ? undefined : 1)
+    if (taken.length === 0) return
+    if (!files) post(taken)
+    onFiles?.(taken)
   }
 
   const area = mode === "area"
@@ -101,9 +127,9 @@ function Dropzone({
         className={cn(
           "group/dropzone relative",
           area &&
-            "flex flex-col items-center justify-center gap-2.5 rounded-panel border border-dashed border-border px-6 py-7 text-center text-body outline-none transition-[border-color,background-color] duration-150 ease-(--motion-ease-out) motion-reduce:transition-none data-dragging:border-foreground/20 data-dragging:bg-foreground/[.02] data-disabled:pointer-events-none data-disabled:opacity-50",
+            "flex flex-col items-center justify-center gap-2.5 rounded-panel border border-dashed border-border px-6 py-7 text-center text-body outline-none transition-[border-color,background-color] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) data-dragging:border-solid data-dragging:border-primary data-dragging:bg-foreground/[.04] forced-colors:data-dragging:border-[Highlight] data-disabled:pointer-events-none data-disabled:opacity-50",
           pressable &&
-            "cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.02]",
+            "cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.02] active:bg-foreground/[.04] [@media(hover:hover)_and_(pointer:fine)]:active:bg-foreground/[.04] [@media(hover:hover)_and_(pointer:fine)]:data-dragging:bg-foreground/[.04]",
           !area &&
             "rounded-card data-dragging:outline-2 data-dragging:outline-dashed data-dragging:outline-offset-2 data-dragging:outline-ring",
           className
@@ -160,7 +186,6 @@ function Dropzone({
         <input
           ref={input}
           type="file"
-          name={name}
           accept={accept}
           multiple={multiple}
           disabled={disabled}
@@ -173,6 +198,20 @@ function Dropzone({
             event.target.value = ""
           }}
         />
+        {/* That reset leaves the picker empty, and a drop never fills it, so
+            a second input holds what the form posts. */}
+        {name && (
+          <input
+            ref={posted}
+            type="file"
+            name={name}
+            multiple={multiple}
+            disabled={disabled}
+            hidden
+            tabIndex={-1}
+            data-slot="dropzone-files"
+          />
+        )}
       </div>
     </DropzoneContext.Provider>
   )
@@ -184,7 +223,7 @@ function DropzoneIcon({ className, ...props }: React.ComponentProps<"div">) {
       aria-hidden
       data-slot="dropzone-icon"
       className={cn(
-        "flex size-control shrink-0 items-center justify-center rounded-control bg-muted text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "flex size-control shrink-0 items-center justify-center rounded-control bg-muted text-muted-foreground transition-[color,background-color] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) group-data-dragging/dropzone:bg-primary group-data-dragging/dropzone:text-primary-foreground forced-colors:group-data-dragging/dropzone:bg-[Highlight] forced-colors:group-data-dragging/dropzone:text-[HighlightText] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -245,18 +284,21 @@ function DropzoneTrigger({
   })
 }
 
-// Covers an `overlay` dropzone while a file is held over it.
+// Covers an `overlay` dropzone while a file is held over it. It stays mounted
+// so it can fade out; `invisible` hides it from assistive tech in between.
 function DropzoneOverlay({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const { dragging } = useDropzoneContext("DropzoneOverlay")
-  if (!dragging) return null
   return (
     <div
       data-slot="dropzone-overlay"
       className={cn(
-        "pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[inherit] bg-muted/95 text-body transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none",
+        "pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[inherit] bg-muted/95 text-body transition-[opacity,visibility] ease-(--motion-ease-out)",
+        dragging
+          ? "visible opacity-100 duration-(--motion-duration-disclosure)"
+          : "invisible opacity-0 duration-(--motion-duration-surface-out)",
         className
       )}
       {...props}

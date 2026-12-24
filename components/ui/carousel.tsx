@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
@@ -50,9 +51,12 @@ function Carousel({
   plugins,
   className,
   children,
+  onKeyDown,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
   const ownerWindow = useUIWindow()
+  const providedDirection = useDirection()
+  const direction = opts?.direction ?? providedDirection
   const [reducedMotion, setReducedMotion] = React.useState(false)
   React.useEffect(() => {
     const preference = ownerWindow?.matchMedia("(prefers-reduced-motion: reduce)")
@@ -65,6 +69,7 @@ function Carousel({
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
+      direction,
       ...(reducedMotion ? { duration: 0 } : {}),
       axis: orientation === "horizontal" ? "x" : "y",
     },
@@ -89,16 +94,34 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.defaultPrevented || (event.target as HTMLElement).closest("input, textarea, select, [contenteditable='true']")) return
-      if (event.key === (orientation === "horizontal" ? "ArrowLeft" : "ArrowUp")) {
+      onKeyDown?.(event)
+      const target = event.target as HTMLElement
+      // A widget inside a slide keeps its arrows: it has handled the key by
+      // now, or it is one that moves without handling it. A menu opened from
+      // a slide reaches here too, from its portal.
+      if (
+        event.defaultPrevented ||
+        !event.currentTarget.contains(target) ||
+        target.closest(
+          "input, textarea, select, audio, video, [contenteditable='true'], [role='toolbar']"
+        )
+      )
+        return
+      const [previous, next] =
+        orientation === "vertical"
+          ? ["ArrowUp", "ArrowDown"]
+          : direction === "rtl"
+            ? ["ArrowRight", "ArrowLeft"]
+            : ["ArrowLeft", "ArrowRight"]
+      if (event.key === previous) {
         event.preventDefault()
         api?.scrollPrev(true)
-      } else if (event.key === (orientation === "horizontal" ? "ArrowRight" : "ArrowDown")) {
+      } else if (event.key === next) {
         event.preventDefault()
         api?.scrollNext(true)
       }
     },
-    [api, orientation]
+    [api, direction, onKeyDown, orientation]
   )
 
   React.useEffect(() => {
@@ -118,6 +141,19 @@ function Carousel({
     }
   }, [api, onSelect])
 
+  // Embla times the glide after a drag by the flick and ignores `duration`,
+  // so under reduced motion go straight to where it was heading.
+  React.useEffect(() => {
+    if (!api || !reducedMotion) return
+    const settle = (api: CarouselApi) => {
+      api?.internalEngine().scrollBody.useDuration(0)
+    }
+    api.on("pointerUp", settle)
+    return () => {
+      api.off("pointerUp", settle)
+    }
+  }, [api, reducedMotion])
+
   return (
     <CarouselContext.Provider
       value={{
@@ -133,7 +169,7 @@ function Carousel({
       }}
     >
       <div
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         className={cn("relative", className)}
         role="region"
         aria-roledescription="carousel"
@@ -158,7 +194,9 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
       <div
         className={cn(
           "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
+          orientation === "horizontal"
+            ? "-ms-4 touch-pan-y touch-pinch-zoom"
+            : "-mt-4 flex-col touch-pan-x touch-pinch-zoom",
           className
         )}
         {...props}
@@ -177,7 +215,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
+        orientation === "horizontal" ? "ps-4" : "pt-4",
         className
       )}
       {...props}
@@ -185,6 +223,8 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// At an end the arrow is only marked disabled: a disabled button would drop
+// keyboard focus, and the arrow keys with it.
 function CarouselPrevious({
   className,
   variant = "secondary",
@@ -201,11 +241,11 @@ function CarouselPrevious({
       className={cn(
         "absolute touch-manipulation",
         orientation === "horizontal"
-          ? "inset-y-0 -left-12 my-auto"
+          ? "inset-y-0 -start-12 my-auto rtl:[&_svg]:rotate-180"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
+      aria-disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
@@ -231,11 +271,11 @@ function CarouselNext({
       className={cn(
         "absolute touch-manipulation",
         orientation === "horizontal"
-          ? "inset-y-0 -right-12 my-auto"
+          ? "inset-y-0 -end-12 my-auto rtl:[&_svg]:rotate-180"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollNext}
+      aria-disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >

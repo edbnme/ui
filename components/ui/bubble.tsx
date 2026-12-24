@@ -33,7 +33,7 @@ const bubbleVariants = cva(
         ghost:
           "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50",
         destructive:
-          "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive dark:*:data-[slot=bubble-content]:bg-destructive/20 [@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
+          "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive-ink dark:*:data-[slot=bubble-content]:bg-destructive/20 [@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[@media(hover:hover)_and_(pointer:fine)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
       },
     },
     defaultVariants: {
@@ -62,6 +62,8 @@ function Bubble({
   )
 }
 
+// Pressing a link or button bubble lays 7% of its own text colour over the
+// fill, which reads on every variant.
 function BubbleContent({
   className,
   size = "default",
@@ -76,7 +78,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 overflow-hidden rounded-panel border border-transparent px-4 py-3 text-body wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-[color,background-color] [button,a]:duration-(--motion-duration-press) motion-reduce:[button,a]:transition-none outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "w-fit max-w-full min-w-0 overflow-hidden rounded-panel border border-transparent px-4 py-3 text-body wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-[color,background-color] [button,a]:duration-(--motion-duration-hover) [button,a]:active:bg-linear-to-t [button,a]:active:from-current/7 [button,a]:active:to-current/7 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           size === "sm" && "py-2.5",
           className
         ),
@@ -91,7 +93,7 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-small ring-3 ring-card has-[button]:p-0",
+  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-small ring-3 ring-background has-[button]:p-0",
   {
     variants: {
       side: {

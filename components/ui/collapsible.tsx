@@ -17,9 +17,9 @@ const collapsibleTriggerVariants = cva("", {
   variants: {
     variant: {
       default: "",
-      row: "group/collapsible-trigger flex min-h-control w-full items-center gap-2.5 rounded-control px-2 py-1 text-start leading-5 outline-none transition-[background-color] duration-100 pointer-coarse:min-h-control-touch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04]",
+      row: "group/collapsible-trigger flex min-h-control w-full items-center gap-2.5 rounded-control px-2 py-1 text-start leading-5 outline-none transition-[background-color] duration-(--motion-duration-hover) pointer-coarse:min-h-control-touch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 active:bg-foreground/[.07] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04] [@media(hover:hover)_and_(pointer:fine)]:active:bg-foreground/[.07]",
       inline:
-        "group/collapsible-trigger inline-flex items-center gap-1 rounded-[2px] text-muted-foreground outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
+        "group/collapsible-trigger relative inline-flex items-center gap-1 rounded-[2px] text-muted-foreground outline-none transition-colors duration-(--motion-duration-hover) pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
     },
   },
   defaultVariants: {
@@ -58,7 +58,7 @@ function CollapsibleTrigger({
         aria-hidden
         data-slot="collapsible-chevron"
         className={cn(
-          "size-4 shrink-0 transition-transform duration-150 ease-(--motion-ease-out) group-data-panel-open/collapsible-trigger:rotate-180 motion-reduce:transition-none",
+          "size-4 shrink-0 transition-transform duration-(--motion-duration-disclosure) ease-(--motion-ease-out) group-data-panel-open/collapsible-trigger:rotate-180 motion-reduce:transition-none",
           variant === "row" && "ms-auto text-muted-foreground"
         )}
       />
@@ -66,7 +66,8 @@ function CollapsibleTrigger({
   )
 }
 
-// Eases open to its height with a fade, like the accordion.
+// Eases open to its height with a fade, and leaves room for focus rings at
+// its edge. It clips and hides for the same reasons as the accordion's panel.
 function CollapsibleContent({
   className,
   ...props
@@ -75,7 +76,7 @@ function CollapsibleContent({
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
       className={cn(
-        "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-150 ease-out data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none",
+        "h-(--collapsible-panel-height) not-[[hidden]]:flow-root overflow-clip [overflow-clip-margin:4px] transition-[height,opacity] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-opacity data-starting-style:h-0 data-starting-style:overflow-hidden data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:overflow-hidden data-ending-style:opacity-0",
         className
       )}
       {...props}

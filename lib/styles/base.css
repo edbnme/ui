@@ -29,6 +29,7 @@
     --color-control-edge: var(--control-edge);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-destructive-ink: var(--destructive-ink);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -112,13 +113,37 @@
     --container-page: 72rem;
 }
 
+/* A bar with no value yet: a short fill crosses the track and starts over. */
+@theme {
+    /* Slowest in the middle of the track, where the fill is whole. */
+    --animate-progress-indeterminate: progress-indeterminate 1.4s cubic-bezier(0.4, 0.2, 0.6, 0.8) infinite;
+
+    @keyframes progress-indeterminate {
+        from {
+            translate: -100%;
+        }
+        to {
+            translate: 250%;
+        }
+    }
+}
+
 :root,
 .light {
     --font-sans: "Instrument Sans Variable", sans-serif;
     --motion-duration-press: 140ms;
     --motion-duration-surface-in: 100ms;
     --motion-duration-surface-out: 100ms;
+    /* Colour under the pointer; a panel or thumb that opens or slides in
+       place; a bar or rail that moves; a surface that changes size; a sheet
+       or drawer coming in from its edge. */
+    --motion-duration-hover: 100ms;
+    --motion-duration-disclosure: 150ms;
+    --motion-duration-move: 200ms;
+    --motion-duration-morph: 350ms;
+    --motion-duration-sheet: 450ms;
     --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --motion-ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
     /* Movement already on screen, and drawers and sheets (the iOS curve). */
     --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -137,6 +162,8 @@
     --accent: #f1f1ef;
     --accent-foreground: #121214;
     --destructive: oklch(0.577 0.245 27.325);
+    /* Destructive as text: red alone is under 4.5:1 on a tinted fill. */
+    --destructive-ink: color-mix(in oklch, var(--destructive), black 15%);
     --border: #dfded9;
     /* Fields rest on a quiet edge, so an idle field never reads as chosen;
        focus draws the edge in ink. More contrast brings back the 3:1 edge. */
@@ -184,6 +211,7 @@
     --accent: #262624;
     --accent-foreground: #f1f1ef;
     --destructive: oklch(0.704 0.191 22.216);
+    --destructive-ink: color-mix(in oklch, var(--destructive), white 25%);
     --border: #32312d;
     --input: #3b3a36;
     --control-edge: #6f6d67;
@@ -241,9 +269,11 @@
     stroke-width: 1.5;
   }
   /* Buttons, native selects and the controls Base UI renders as spans show
-     the hand on hover, as on kew.edbn.me. Menu and list rows keep the arrow. */
+     the hand on hover, as on kew.edbn.me. Menu and list rows keep the arrow.
+     Quick repeated taps press them again instead of zooming the page. */
   :where(button, select, [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
     cursor: pointer;
+    touch-action: manipulation;
   }
   html {
     @apply font-sans;

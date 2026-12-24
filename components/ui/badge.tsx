@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-token w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 text-micro whitespace-nowrap tabular-nums transition-[color,background-color] duration-(--motion-duration-press) motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-token w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 text-micro whitespace-nowrap tabular-nums transition-[color,background-color] duration-(--motion-duration-hover) focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
@@ -13,11 +13,11 @@ const badgeVariants = cva(
         secondary:
           "bg-foreground/[.04] text-foreground [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.07]",
         destructive:
-          "bg-destructive/10 text-[color-mix(in_oklch,var(--destructive),black_15%)] focus-visible:outline-destructive dark:bg-destructive/20 dark:text-[color-mix(in_oklch,var(--destructive),white_25%)] [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/20",
+          "bg-destructive/10 text-destructive-ink focus-visible:outline-destructive dark:bg-destructive/20 [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-destructive/20",
         outline:
           "bg-popover text-foreground shadow-[0_1px_2px_rgb(16_16_20/0.08)] dark:bg-foreground/10 dark:shadow-none [a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted dark:[a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.14]",
         ghost:
-          "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04]",
+          "[a]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.04]",
         link: "text-primary underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline",
       },
       size: {
@@ -35,7 +35,7 @@ const badgeVariants = cva(
 )
 
 const badgeDotVariants = cva(
-  "inline-block shrink-0 rounded-full bg-primary",
+  "inline-block shrink-0 rounded-full bg-primary forced-colors:bg-[CanvasText]",
   {
     variants: {
       size: {
