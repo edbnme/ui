@@ -54,7 +54,8 @@ function TabsList({
       {...props}
     >
       {/* One indicator slides to the active tab: the pill behind it, or the
-          line variant's underline, drawn as its ::after. It moves by
+          line variant's underline, drawn as its ::after under the label and
+          not the padding around it. It moves by
           transform, so the tabs never reflow, and it's placed before
           hydration, so it never slides in from the start on load. */}
       <TabsPrimitive.Indicator
@@ -63,7 +64,7 @@ function TabsList({
         className={cn(
           "absolute top-0 left-0 -z-1 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) transition-[translate,width,height] duration-(--motion-duration-disclosure) ease-(--motion-ease-out) motion-reduce:transition-none",
           variant === "line"
-            ? "after:absolute after:bg-foreground group-data-horizontal/tabs:after:inset-x-px group-data-horizontal/tabs:after:-bottom-1 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-px group-data-vertical/tabs:after:-end-0.75 group-data-vertical/tabs:after:w-0.5 forced-colors:after:bg-[CanvasText]"
+            ? "after:absolute after:bg-foreground group-data-horizontal/tabs:after:inset-x-3.25 group-data-horizontal/tabs:after:-bottom-1 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-px group-data-vertical/tabs:after:-end-0.75 group-data-vertical/tabs:after:w-0.5 forced-colors:after:bg-[CanvasText]"
             : "rounded-[calc(var(--radius-control)-3px)] bg-popover shadow-[0_1px_2px_rgb(16_16_20/0.08)] dark:bg-foreground/10 dark:shadow-none"
         )}
       />
