@@ -17,6 +17,38 @@ import {
 } from "@/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
+// cmdk brings the highlighted item into view with scrollIntoView, which moves
+// every scroller around it: a command set in a page would drag the page down
+// to itself as it loads. This keeps the scrolling inside the list.
+function scrollInList(node: Element | null | undefined) {
+  if (!node) return
+  node.scrollIntoView = () => {
+    const list = node.closest("[cmdk-list]")
+    if (!list) return
+    const row = node.getBoundingClientRect()
+    const view = list.getBoundingClientRect()
+    // The list's scroll-py-1.
+    const above = view.top + 4 - row.top
+    const below = row.bottom - (view.bottom - 4)
+    if (above > 0) list.scrollTop -= above
+    else if (below > 0) list.scrollTop += below
+  }
+}
+
+function useScrollInList(
+  ref: React.Ref<HTMLDivElement> | undefined,
+  selector?: string
+) {
+  return React.useCallback(
+    (node: HTMLDivElement | null) => {
+      scrollInList(selector ? node?.querySelector(selector) : node)
+      if (typeof ref === "function") return ref(node)
+      if (ref) ref.current = node
+    },
+    [ref, selector]
+  )
+}
+
 function Command({
   className,
   ...props
@@ -152,10 +184,12 @@ function CommandEmpty({
 
 function CommandGroup({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
   return (
     <CommandPrimitive.Group
+      ref={useScrollInList(ref, "[cmdk-group-heading]")}
       data-slot="command-group"
       className={cn(
         "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:text-small **:[[cmdk-group-heading]]:text-muted-foreground",
@@ -182,10 +216,12 @@ function CommandSeparator({
 function CommandItem({
   className,
   children,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
   return (
     <CommandPrimitive.Item
+      ref={useScrollInList(ref)}
       data-slot="command-item"
       className={cn(
         "group/command-item relative flex min-h-8 cursor-default items-center gap-2 rounded-control px-3 py-2 text-body leading-4 outline-none select-none pointer-coarse:min-h-control-touch data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-primary data-selected:text-primary-foreground data-selected:**:text-current forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] forced-colors:data-selected:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 has-data-[slot=command-item-description]:flex-wrap has-data-[slot=command-item-description]:gap-y-0.5 has-data-[slot=command-item-description]:leading-5",

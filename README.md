@@ -16,12 +16,14 @@ These aren't just demos, they're meant to be copied into your project and custom
 
 ## Installation
 
-Install the shared foundation, then add components by URL:
+Start from a shadcn project (`npx shadcn@latest init -d -b base` makes one), install the shared foundation, then add components by URL:
 
 ```bash
-npx shadcn@latest add https://ui.edbn.me/r/edbn-base.json
-npx shadcn@latest add https://ui.edbn.me/r/button.json
+npx shadcn@latest add --overwrite https://ui.edbn.me/r/edbn-base.json https://ui.edbn.me/r/button.json
+npx shadcn@latest add https://ui.edbn.me/r/dialog.json
 ```
+
+The foundation replaces `lib/utils.ts`, `components/ui/button.tsx` and the theme variables in your global CSS, so commit first.
 
 Or copy the code directly from `components/ui/`.
 
