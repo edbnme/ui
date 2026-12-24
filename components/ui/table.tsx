@@ -66,7 +66,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.03] has-aria-expanded:bg-foreground/[.04] data-[state=selected]:bg-foreground/[.05] forced-colors:data-[state=selected]:outline-2 forced-colors:data-[state=selected]:-outline-offset-2 forced-colors:data-[state=selected]:outline-[Highlight] [@media(hover:hover)_and_(pointer:fine)]:hover:has-aria-expanded:bg-foreground/[.05] [@media(hover:hover)_and_(pointer:fine)]:hover:data-[state=selected]:bg-foreground/[.07]",
+        "border-b border-border [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[.03] has-aria-expanded:bg-foreground/[.04] data-[state=selected]:bg-foreground/[.05] forced-colors:data-[state=selected]:outline-2 forced-colors:data-[state=selected]:-outline-offset-2 forced-colors:data-[state=selected]:outline-[Highlight] [@media(hover:hover)_and_(pointer:fine)]:hover:has-aria-expanded:bg-foreground/[.05] [@media(hover:hover)_and_(pointer:fine)]:hover:data-[state=selected]:bg-foreground/[.07]",
         className
       )}
       {...props}

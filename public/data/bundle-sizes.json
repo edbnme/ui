@@ -1501,10 +1501,10 @@
       "description": "The edbn Table component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 3186,
-        "gzipped": 888,
-        "selfSize": 3186,
-        "selfGzip": 888
+        "minified": 3183,
+        "gzipped": 883,
+        "selfSize": 3183,
+        "selfGzip": 883
       },
       "dependencies": [],
       "dependencyCount": 0
