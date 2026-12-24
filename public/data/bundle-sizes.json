@@ -491,10 +491,10 @@
       "description": "The edbn Command component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 8269,
-        "gzipped": 2340,
-        "selfSize": 8269,
-        "selfGzip": 2340
+        "minified": 9438,
+        "gzipped": 2814,
+        "selfSize": 9438,
+        "selfGzip": 2814
       },
       "dependencies": [
         {
@@ -898,10 +898,10 @@
       "description": "The edbn Mention component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 21030,
-        "gzipped": 6766,
-        "selfSize": 21030,
-        "selfGzip": 6766
+        "minified": 21179,
+        "gzipped": 6828,
+        "selfSize": 21179,
+        "selfGzip": 6828
       },
       "dependencies": [
         {

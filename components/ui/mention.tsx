@@ -381,8 +381,11 @@ function MentionTextarea({
   )
 
   React.useLayoutEffect(() => {
-    if (mirror.current && textarea.current)
-      copyTextStyles(textarea.current, mirror.current)
+    if (!mirror.current || !textarea.current) return
+    copyTextStyles(textarea.current, mirror.current)
+    // The layer already fills the field; a copied width would go stale when
+    // the field is resized.
+    mirror.current.style.width = ""
   })
 
   return (
