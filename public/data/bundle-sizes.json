@@ -1515,10 +1515,10 @@
       "description": "The edbn Tabs component with the shared Instrument Sans and paper surface foundation.",
       "variant": "static",
       "sizes": {
-        "minified": 5416,
-        "gzipped": 1797,
-        "selfSize": 5416,
-        "selfGzip": 1797
+        "minified": 5411,
+        "gzipped": 1800,
+        "selfSize": 5411,
+        "selfGzip": 1800
       },
       "dependencies": [
         {
