@@ -8,6 +8,8 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  // Only the thumbs have the slider role, so the root group can't take this.
+  "aria-valuetext": ariaValueText,
   ...props
 }: SliderPrimitive.Root.Props) {
   const _values = Array.isArray(value)
@@ -49,7 +51,7 @@ function Slider({
             aria-label={props["aria-label"]}
             aria-labelledby={props["aria-labelledby"]}
             aria-describedby={props["aria-describedby"]}
-            aria-valuetext={props["aria-valuetext"]}
+            aria-valuetext={ariaValueText}
             // Between two thumbs the hit area stops at each circle, or one
             // would cover the other when they sit close. The control takes a
             // press in the gap and gives it to the nearer thumb.
